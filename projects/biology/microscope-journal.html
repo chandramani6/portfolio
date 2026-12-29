@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Microscope Journal — a biology case study by Chandramani.">
+  <title>Microscope Journal — Chandramani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f5ef;
+      --ink: #171916;
+      --muted: #65675f;
+      --line: #d9d9cf;
+      --orange: #f15b38;
+      --lime: #d5f36a;
+      --blue: #3459df;
+      --mono: "DM Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1320px, calc(100% - 96px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+    .topbar { display: flex; height: 86px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 700; }
+    .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; background: var(--ink); color: var(--lime); font-size: 12px; }
+    .back-link { padding-bottom: 7px; border-bottom: 1px solid var(--ink); font-size: 13px; }
+    .topbar-actions { display: flex; align-items: center; gap: 24px; }
+    .language-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); }
+    .language-switch button { border: 0; padding: 7px 9px; background: transparent; color: var(--muted); font: 9px var(--mono); cursor: pointer; }
+    .language-switch button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+    .language-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 72px; align-items: end; padding-block: 85px 70px; }
+    .kicker { margin: 0 0 24px; color: var(--muted); font-size: 10px; }
+    h1 { margin: 0; font-size: clamp(58px, 8vw, 112px); font-weight: 500; line-height: .88; letter-spacing: -.065em; }
+    h1 span { color: var(--orange); }
+    .hero-summary { margin: 0 0 8px; color: #4e5049; font-size: 17px; line-height: 1.7; }
+    .hero-image { height: 440px; object-fit: cover; width: 100%; background: #e7e5dc; }
+    .project-meta { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
+    .meta-item { padding: 20px 22px 18px 0; }
+    .meta-item:not(:last-child) { border-right: 1px solid var(--line); }
+    .meta-item:not(:first-child) { padding-left: 22px; }
+    .meta-item span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 9px; }
+    .meta-item strong { font-size: 14px; font-weight: 500; }
+    .case-section { display: grid; grid-template-columns: 250px 1fr; gap: 70px; padding-block: 86px; border-bottom: 1px solid var(--line); }
+    .case-section h2 { margin: 0; font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -.045em; }
+    .case-content { max-width: 780px; }
+    .case-content p { margin: 0 0 19px; color: #4e5049; font-size: 16px; line-height: 1.75; }
+    .case-content p:last-child { margin-bottom: 0; }
+    .goals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: goals; }
+    .goals li { position: relative; padding: 15px 0 15px 38px; border-top: 1px solid var(--line); color: #4e5049; line-height: 1.5; counter-increment: goals; }
+    .goals li::before { position: absolute; left: 0; color: var(--orange); content: "0" counter(goals); font-family: var(--mono); font-size: 9px; }
+    .steps { margin: 0; padding: 0; list-style: none; }
+    .steps li { display: grid; grid-template-columns: 70px 1fr; gap: 20px; padding: 21px 0; border-top: 1px solid var(--line); }
+    .steps strong { color: var(--orange); font-family: var(--mono); font-size: 10px; }
+    .steps h3 { margin: 0 0 7px; font-size: 18px; }
+    .steps p { margin: 0; font-size: 15px; }
+    .observations { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .observation { min-height: 210px; padding: 27px; border: 1px solid var(--line); background: #eeede5; }
+    .observation span { color: var(--orange); font-size: 10px; }
+    .observation h3 { margin: 25px 0 10px; font-size: 21px; }
+    .observation p { margin: 0; font-size: 14px; line-height: 1.65; }
+    .learning-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+    .learning-list li { padding: 16px 0; border-top: 1px solid var(--line); color: #4e5049; line-height: 1.55; }
+    .quote { margin: 58px 0 0; padding: 36px 40px; border-left: 5px solid var(--lime); background: #e8e9df; font-size: clamp(21px, 3vw, 34px); line-height: 1.25; letter-spacing: -.035em; }
+    .footer { display: flex; justify-content: space-between; padding-block: 38px 50px; color: var(--muted); font-size: 9px; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 40px); }
+      .topbar { height: 70px; }
+      .topbar-actions { gap: 12px; }
+      .back-link { font-size: 11px; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 58px 45px; }
+      .hero-image { height: 300px; }
+      .project-meta { grid-template-columns: 1fr 1fr; }
+      .meta-item:nth-child(2) { border-right: 0; }
+      .meta-item:nth-child(3), .meta-item:nth-child(4) { border-top: 1px solid var(--line); }
+      .meta-item:nth-child(3) { padding-left: 0; }
+      .case-section { grid-template-columns: 1fr; gap: 28px; padding-block: 58px; }
+      .goals, .observations, .learning-list { grid-template-columns: 1fr; }
+      .steps li { grid-template-columns: 55px 1fr; }
+      .footer { gap: 15px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="../../index.html" aria-label="Chandramani, portfolio home"><span class="brand-mark">CM</span><span>Chandramani</span></a>
+    <div class="topbar-actions">
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" data-language="en" aria-pressed="true">English</button>
+        <button type="button" data-language="hi" aria-pressed="false">हिंदी</button>
+      </div>
+      <a class="back-link" href="../../index.html#work" data-i18n="backWork">← Back to work</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="kicker mono" data-i18n="kicker">01 / Biology — sample case study</p>
+        <h1 data-i18n="title">Microscope <span>Journal.</span></h1>
+      </div>
+      <p class="hero-summary" data-i18n="summary">A sample biology study documenting leaf-cell observations in a visual lab notebook, covering slide preparation, staining, magnification notes, and labelled sketches.</p>
+      <img class="hero-image" src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1400&q=85" alt="Laboratory microscope and science equipment">
+    </section>
+    <section class="project-meta wrap" aria-label="Project details">
+      <div class="meta-item"><span class="mono">Category</span><strong>Biology</strong></div>
+      <div class="meta-item"><span class="mono">Format</span><strong>Visual journal</strong></div>
+      <div class="meta-item"><span class="mono">Focus</span><strong>Observation</strong></div>
+      <div class="meta-item"><span class="mono">Project type</span><strong>Sample study</strong></div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 data-i18n="aboutTitle">About the project</h2>
+      <div class="case-content">
+        <p data-i18n="about1">Microscope Journal is a small biology study where I looked at leaf cells under a microscope and recorded what I saw. I wanted it to feel like a real lab notebook—with sketches, labels, short notes, and dates—so that anyone could follow the process and findings.</p>
+        <p data-i18n="about2">Plants are made of tiny building blocks called cells, but we cannot see them clearly with our eyes alone. This sample project shows how careful observation and clear documentation can turn a small experiment into an understandable visual study.</p>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 data-i18n="goalsTitle">Goals</h2>
+      <div class="case-content">
+        <p data-i18n="goalsIntro">The project was designed to practice both scientific observation and simple, clear communication.</p>
+        <ul class="goals">
+          <li data-i18n="goal1">Observe leaf cell structure under a microscope.</li>
+          <li data-i18n="goal2">Record observations in an organized way.</li>
+          <li data-i18n="goal3">Explain scientific details in simple language.</li>
+          <li data-i18n="goal4">Present notes in a neat, notebook-style layout.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 data-i18n="processTitle">Process</h2>
+      <div class="case-content">
+        <ol class="steps">
+          <li><strong>01</strong><div><h3 data-i18n="step1Title">Prepare the sample</h3><p data-i18n="step1Text">I peeled off a very thin, almost see-through layer from a fresh leaf so that light could pass through it.</p></div></li>
+          <li><strong>02</strong><div><h3 data-i18n="step2Title">Make the slide</h3><p data-i18n="step2Text">I placed the layer on a clean glass slide, added one drop of water, and lowered a coverslip slowly to avoid air bubbles.</p></div></li>
+          <li><strong>03</strong><div><h3 data-i18n="step3Title">Add the stain</h3><p data-i18n="step3Text">A small amount of iodine stain made the cell walls and nucleus easier to distinguish.</p></div></li>
+          <li><strong>04</strong><div><h3 data-i18n="step4Title">Observe at different magnifications</h3><p data-i18n="step4Text">I started at low magnification (100x) to find a good area, then moved to higher magnification (400x) for details.</p></div></li>
+          <li><strong>05</strong><div><h3 data-i18n="step5Title">Document the view</h3><p data-i18n="step5Text">For each observation I noted the date, magnification, quick sketch or photo, and a few lines about what I saw.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 data-i18n="observedTitle">What I observed</h2>
+      <div class="case-content observations">
+        <article class="observation"><span class="mono" data-i18n="obs1Label">01 / Structure</span><h3 data-i18n="obs1Title">Tightly packed cells</h3><p data-i18n="obs1Text">The cells fitted closely together like bricks in a wall, with clear boundaries called cell walls.</p></article>
+        <article class="observation"><span class="mono" data-i18n="obs2Label">02 / Staining</span><h3 data-i18n="obs2Title">A visible nucleus</h3><p data-i18n="obs2Text">After staining, a small dark spot became visible inside many cells. This is the nucleus.</p></article>
+        <article class="observation"><span class="mono" data-i18n="obs3Label">03 / Leaf surface</span><h3 data-i18n="obs3Title">Stomata and guard cells</h3><p data-i18n="obs3Text">Small openings appeared with two curved cells on either side. These structures help leaves exchange gases and release water vapour.</p></article>
+        <article class="observation"><span class="mono" data-i18n="obs4Label">04 / Chloroplasts</span><h3 data-i18n="obs4Title">Green structures</h3><p data-i18n="obs4Text">At higher magnification, small green bodies were visible. These chloroplasts contain chlorophyll and support photosynthesis.</p></article>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 data-i18n="learnedTitle">What I learned</h2>
+      <div class="case-content">
+        <ul class="learning-list">
+          <li data-i18n="learn1">A good sample matters as much as a strong microscope; a thin, clean slide gives a better view.</li>
+          <li data-i18n="learn2">Staining can turn a faint image into a much clearer one.</li>
+          <li data-i18n="learn3">Air bubbles and thick samples can spoil a view, so patience is part of the process.</li>
+          <li data-i18n="learn4">Sketching while observing helps notice details that may otherwise be missed.</li>
+          <li data-i18n="learn5">Recording magnification and date makes observations easier to compare later.</li>
+        </ul>
+        <blockquote class="quote" data-i18n="quote">“Careful observation and clear documentation go together. Looking closely helps us understand something, and writing it down helps others understand it too.”</blockquote>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 data-i18n="designTitle">Design choices & challenges</h2>
+      <div class="case-content">
+        <p data-i18n="design1">I designed the journal to look like a real lab notebook: simple layouts, images beside short notes, clear tags, neutral colours, and scientific terms explained in plain language.</p>
+        <p data-i18n="design2">The first samples were often too thick, and air bubbles appeared under the coverslip until I learned to lower it slowly. Focusing at high magnification also required a steady hand and small adjustments.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap mono"><span>© 2026 Chandramani</span><a href="../../index.html#work" data-i18n="backPortfolio">Back to portfolio ↗</a></footer>
+  <script>
+    const translations = {
+      hi: {
+        kicker: "01 / जीव विज्ञान — सैंपल केस स्टडी",
+        title: "माइक्रोस्कोप <span>जर्नल.</span>",
+        summary: "एक सैंपल जीव विज्ञान अध्ययन जो विज़ुअल लैब नोटबुक के रूप में पत्ती की कोशिकाओं के अवलोकन, स्लाइड तैयार करना, स्टेनिंग, मैग्निफ़िकेशन और लेबल किए हुए स्केच दर्ज करता है।",
+        aboutTitle: "प्रोजेक्ट के बारे में",
+        about1: "माइक्रोस्कोप जर्नल एक छोटा सा जीव विज्ञान अध्ययन है, जिसमें मैंने माइक्रोस्कोप से पत्ती की कोशिकाओं को देखा और जो देखा उसे दर्ज किया। मैं चाहता था कि यह स्केच, लेबल, छोटे नोट्स और तारीखों वाली असली लैब नोटबुक जैसा लगे।",
+        about2: "पौधे कोशिकाओं जैसी छोटी इकाइयों से बने होते हैं, जिन्हें हम आँखों से साफ़ नहीं देख सकते। यह सैंपल प्रोजेक्ट दिखाता है कि ध्यान से अवलोकन और साफ़ डॉक्यूमेंटेशन कैसे एक छोटे प्रयोग को समझने योग्य विज़ुअल अध्ययन में बदलते हैं।",
+        goalsTitle: "लक्ष्य",
+        goalsIntro: "यह प्रोजेक्ट वैज्ञानिक अवलोकन और सरल, स्पष्ट संवाद का अभ्यास करने के लिए बनाया गया था।",
+        goal1: "माइक्रोस्कोप से पत्ती की कोशिका संरचना देखना।",
+        goal2: "अवलोकनों को व्यवस्थित तरीके से दर्ज करना।",
+        goal3: "वैज्ञानिक बारीकियों को सरल भाषा में समझाना।",
+        goal4: "नोट्स को साफ़ और नोटबुक-स्टाइल लेआउट में पेश करना।",
+        processTitle: "प्रक्रिया",
+        step1Title: "सैंपल तैयार करना",
+        step1Text: "मैंने ताज़ी पत्ती से एक बहुत पतली, लगभग पारदर्शी परत निकाली ताकि रोशनी उसमें से गुज़र सके।",
+        step2Title: "स्लाइड बनाना",
+        step2Text: "मैंने परत को साफ़ काँच की स्लाइड पर रखा, एक बूँद पानी डाला और हवा के बुलबुले रोकने के लिए कवरस्लिप धीरे से रखा।",
+        step3Title: "स्टेन लगाना",
+        step3Text: "थोड़े आयोडीन स्टेन से कोशिका भित्ति और केंद्रक पहचानना आसान हुआ।",
+        step4Title: "विभिन्न मैग्निफ़िकेशन पर देखना",
+        step4Text: "मैंने पहले कम मैग्निफ़िकेशन (100x) पर अच्छा हिस्सा ढूँढा, फिर बारीकियों के लिए ज़्यादा मैग्निफ़िकेशन (400x) पर गया।",
+        step5Title: "दृश्य दर्ज करना",
+        step5Text: "हर अवलोकन के लिए मैंने तारीख, मैग्निफ़िकेशन, छोटा स्केच या फ़ोटो और जो दिखा उसकी कुछ पंक्तियाँ लिखीं।",
+        observedTitle: "मैंने क्या देखा",
+        obs1Label: "01 / संरचना",
+        obs1Title: "पास-पास जमी कोशिकाएँ",
+        obs1Text: "कोशिकाएँ दीवार की ईंटों की तरह पास-पास फिट होती थीं और उनके स्पष्ट किनारे कोशिका भित्ति कहलाते हैं।",
+        obs2Label: "02 / स्टेनिंग",
+        obs2Title: "दिखता केंद्रक",
+        obs2Text: "स्टेन करने के बाद कई कोशिकाओं के अंदर छोटा गहरा धब्बा दिखा। यही केंद्रक है।",
+        obs3Label: "03 / पत्ती की सतह",
+        obs3Title: "रंध्र और द्वार कोशिकाएँ",
+        obs3Text: "छोटे छिद्र दिखे जिनके दोनों ओर मुड़ी हुई कोशिकाएँ थीं। ये संरचनाएँ गैसों के आदान-प्रदान और जलवाष्प निकलने में मदद करती हैं।",
+        obs4Label: "04 / क्लोरोप्लास्ट",
+        obs4Title: "हरे हिस्से",
+        obs4Text: "ज़्यादा मैग्निफ़िकेशन पर छोटे हरे कण दिखे। इन क्लोरोप्लास्ट में क्लोरोफ़िल होता है और ये प्रकाश संश्लेषण में मदद करते हैं।",
+        learnedTitle: "मैंने क्या सीखा",
+        learn1: "अच्छा सैंपल शक्तिशाली माइक्रोस्कोप जितना महत्वपूर्ण है; पतली और साफ़ स्लाइड बेहतर दृश्य देती है।",
+        learn2: "स्टेनिंग धुंधली तस्वीर को बहुत साफ़ बना सकती है।",
+        learn3: "हवा के बुलबुले और मोटा सैंपल दृश्य बिगाड़ सकते हैं, इसलिए धैर्य प्रक्रिया का हिस्सा है।",
+        learn4: "देखते समय स्केच बनाने से वे बारीकियाँ पकड़ में आती हैं जो छूट सकती हैं।",
+        learn5: "मैग्निफ़िकेशन और तारीख दर्ज करने से अवलोकनों की बाद में तुलना आसान होती है।",
+        quote: "“ध्यान से अवलोकन और साफ़ डॉक्यूमेंटेशन साथ-साथ चलते हैं। गौर से देखने से समझ आती है और लिखने से दूसरों को भी समझ आती है।”",
+        designTitle: "डिज़ाइन से जुड़े फ़ैसले और चुनौतियाँ",
+        design1: "मैंने जर्नल को असली लैब नोटबुक की तरह बनाया: सरल लेआउट, छोटे नोट्स के साथ तस्वीरें, स्पष्ट टैग, सादे रंग और आसान भाषा में वैज्ञानिक शब्द।",
+        design2: "पहले सैंपल अक्सर बहुत मोटे थे और कवरस्लिप के नीचे हवा के बुलबुले आते थे, जब तक मैंने इसे धीरे रखना नहीं सीखा। ज़्यादा मैग्निफ़िकेशन पर फ़ोकस में स्थिर हाथ और छोटे एडजस्टमेंट चाहिए थे।",
+        backWork: "← काम पर वापस जाएँ",
+        backPortfolio: "पोर्टफ़ोलियो पर वापस जाएँ ↗"
+      }
+    };
+
+    const languageButtons = document.querySelectorAll('[data-language]');
+    const translatableElements = document.querySelectorAll('[data-i18n]');
+    const englishText = new Map();
+    translatableElements.forEach((element) => englishText.set(element.dataset.i18n, element.innerHTML));
+
+    function setLanguage(language) {
+      translatableElements.forEach((element) => {
+        const key = element.dataset.i18n;
+        if (language === 'hi' && translations.hi[key]) {
+          if (key === 'title') element.innerHTML = translations.hi[key];
+          else element.textContent = translations.hi[key];
+        } else {
+          element.innerHTML = englishText.get(key);
+        }
+      });
+      languageButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+      document.documentElement.lang = language === 'hi' ? 'hi' : 'en';
+    }
+
+    languageButtons.forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+  </script>
+</body>
+</html>

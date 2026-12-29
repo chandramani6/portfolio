@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Water Quality Study — a pH investigation by Chandramani.">
+  <title>Water Quality Study — Chandramani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f6f5ef;--ink:#171916;--muted:#65675f;--line:#d9d9cf;--orange:#f15b38;--lime:#d5f36a;--blue:#3459df;--mono:"DM Mono",monospace;--sans:"Space Grotesk",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1320px,calc(100% - 96px));margin-inline:auto}.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
+    .topbar{display:flex;height:86px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:inline-flex;align-items:center;gap:11px;font-size:15px;font-weight:700}.brand-mark{display:grid;width:31px;height:31px;place-items:center;background:var(--ink);color:var(--lime);font-size:12px}
+    .topbar-actions{display:flex;align-items:center;gap:24px}.language-switch{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line)}.language-switch button{border:0;padding:7px 9px;background:transparent;color:var(--muted);font:9px var(--mono);cursor:pointer}.language-switch button[aria-pressed="true"]{background:var(--ink);color:var(--lime)}.back-link{padding-bottom:7px;border-bottom:1px solid var(--ink);font-size:13px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:end;padding-block:85px 70px}.kicker{margin:0 0 24px;color:var(--muted);font-size:10px}h1{margin:0;font-size:clamp(58px,8vw,112px);font-weight:500;line-height:.88;letter-spacing:-.065em}h1 span{color:var(--orange)}.hero-summary{margin:0 0 8px;color:#4e5049;font-size:17px;line-height:1.7}.hero-image{width:100%;height:440px;object-fit:cover}
+    .project-meta{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}.meta-item{padding:20px 22px 18px 0}.meta-item:not(:last-child){border-right:1px solid var(--line)}.meta-item:not(:first-child){padding-left:22px}.meta-item span{display:block;margin-bottom:8px;color:var(--muted);font-size:9px}.meta-item strong{font-size:14px;font-weight:500}
+    .case-section{display:grid;grid-template-columns:250px 1fr;gap:70px;padding-block:86px;border-bottom:1px solid var(--line)}.case-section h2{margin:0;font-size:36px;font-weight:500;line-height:1;letter-spacing:-.045em}.case-content{max-width:780px}.case-content p{margin:0 0 19px;color:#4e5049;font-size:16px;line-height:1.75}.case-content p:last-child{margin-bottom:0}
+    .goals,.text-list{margin:26px 0 0;padding:0;list-style:none}.goals{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.goals li,.text-list li{padding:16px 0;border-top:1px solid var(--line);color:#4e5049;line-height:1.55}.steps{margin:0;padding:0;list-style:none}.steps li{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:21px 0;border-top:1px solid var(--line)}.steps strong{color:var(--orange);font-family:var(--mono);font-size:10px}.steps h3{margin:0 0 7px;font-size:18px}.steps p{margin:0;font-size:15px}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{min-height:190px;padding:27px;border:1px solid var(--line);background:#eeede5}.card span{color:var(--orange);font-size:10px}.card h3{margin:25px 0 10px;font-size:21px}.card p{margin:0;font-size:14px;line-height:1.65}.table-wrap{overflow-x:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}th{background:#e8e9df;font-family:var(--mono);font-size:9px;text-transform:uppercase}.quote{margin:58px 0 0;padding:36px 40px;border-left:5px solid var(--lime);background:#e8e9df;font-size:clamp(21px,3vw,34px);line-height:1.25;letter-spacing:-.035em}.footer{display:flex;justify-content:space-between;padding-block:38px 50px;color:var(--muted);font-size:9px}[hidden]{display:none!important}
+    @media(max-width:760px){.wrap{width:calc(100% - 40px)}.topbar{height:70px}.topbar-actions{gap:12px}.back-link{font-size:11px}.hero{grid-template-columns:1fr;gap:36px;padding-block:58px 45px}.hero-image{height:300px}.project-meta{grid-template-columns:1fr 1fr}.meta-item:nth-child(2){border-right:0}.meta-item:nth-child(3),.meta-item:nth-child(4){border-top:1px solid var(--line)}.meta-item:nth-child(3){padding-left:0}.case-section{grid-template-columns:1fr;gap:28px;padding-block:58px}.goals,.cards{grid-template-columns:1fr}.steps li{grid-template-columns:55px 1fr}.footer{gap:15px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="../../index.html" aria-label="Chandramani, portfolio home"><span class="brand-mark">CM</span><span>Chandramani</span></a>
+    <div class="topbar-actions">
+      <div class="language-switch" role="group" aria-label="Choose language"><button type="button" data-language="en" aria-pressed="true">English</button><button type="button" data-language="hi" aria-pressed="false">हिंदी</button></div>
+      <a class="back-link lang-en" href="../../index.html#work">← Back to work</a><a class="back-link lang-hi" href="../../index.html#work" hidden>← काम पर वापस</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div><p class="kicker mono lang-en">03 / Chemistry — sample case study</p><p class="kicker mono lang-hi" hidden>03 / रसायन विज्ञान — सैंपल केस स्टडी</p><h1 class="lang-en">Water Quality <span>Study.</span></h1><h1 class="lang-hi" hidden>जल गुणवत्ता <span>अध्ययन.</span></h1></div>
+      <p class="hero-summary lang-en">A sample investigation comparing pH readings from everyday water sources and presenting the results clearly.</p><p class="hero-summary lang-hi" hidden>यह रोज़मर्रा के पानी के स्रोतों के pH रीडिंग की तुलना करने वाला एक सैंपल अध्ययन है और इसके नतीजे स्पष्ट रूप में पेश करता है।</p>
+      <img class="hero-image" src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=1400&q=85" alt="Science experiment setup">
+    </section>
+    <section class="project-meta wrap" aria-label="Project details">
+      <div class="meta-item"><span class="mono lang-en">Category</span><span class="mono lang-hi" hidden>श्रेणी</span><strong class="lang-en">Chemistry</strong><strong class="lang-hi" hidden>रसायन विज्ञान</strong></div>
+      <div class="meta-item"><span class="mono lang-en">Measurement</span><span class="mono lang-hi" hidden>मापन</span><strong>pH</strong></div>
+      <div class="meta-item"><span class="mono lang-en">Focus</span><span class="mono lang-hi" hidden>मुख्य विषय</span><strong class="lang-en">Water sources</strong><strong class="lang-hi" hidden>पानी के स्रोत</strong></div>
+      <div class="meta-item"><span class="mono lang-en">Project type</span><span class="mono lang-hi" hidden>प्रोजेक्ट प्रकार</span><strong class="lang-en">Sample study</strong><strong class="lang-hi" hidden>सैंपल अध्ययन</strong></div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">About the project</h2><h2 class="lang-hi" hidden>प्रोजेक्ट के बारे में</h2>
+      <div class="case-content lang-en"><p>Water Quality Study compares the pH readings of everyday water sources, including tap, bottled, filtered, rain and natural water. It asks whether readings differ and whether they fall within a practical drinking-water reference range.</p><p>The project also demonstrates how to plan an experiment, collect repeat measurements, control variables and explain results honestly.</p></div>
+      <div class="case-content lang-hi" hidden><p>वाटर क्वालिटी स्टडी नल, बोतलबंद, फ़िल्टर किया हुआ, वर्षा और प्राकृतिक पानी सहित रोज़मर्रा के पानी के स्रोतों के pH की तुलना करती है। इसमें रीडिंग में अंतर और पेयजल संदर्भ सीमा में होना जाँचा जाता है।</p><p>यह प्रयोग की योजना, बार-बार माप, नियंत्रित चर और नतीजों की ईमानदार व्याख्या भी दिखाता है।</p></div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">pH & goals</h2><h2 class="lang-hi" hidden>pH और लक्ष्य</h2>
+      <div class="case-content">
+        <p class="lang-en">pH describes how acidic or basic a liquid is. The scale commonly runs from 0 to 14: below 7 is acidic, 7 is neutral and above 7 is basic. This study uses 6.5 to 8.5 as a practical drinking-water reference band.</p>
+        <p class="lang-hi" hidden>pH बताता है कि कोई तरल कितना अम्लीय या क्षारीय है। सामान्य पैमाना 0 से 14 तक होता है: 7 से कम अम्लीय, 7 उदासीन और 7 से अधिक क्षारीय है। यह अध्ययन पेयजल के लिए 6.5 से 8.5 को संदर्भ सीमा मानता है।</p>
+        <ul class="goals lang-en"><li>Measure several everyday water sources.</li><li>Compare acidic and basic readings.</li><li>Check results against 6.5–8.5.</li><li>Present data in a table and chart.</li></ul>
+        <ul class="goals lang-hi" hidden><li>कई रोज़मर्रा के जल स्रोतों का मापन करना।</li><li>अम्लीय और क्षारीय रीडिंग की तुलना करना।</li><li>नतीजों को 6.5–8.5 से मिलाना।</li><li>डेटा को तालिका और चार्ट में पेश करना।</li></ul>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Method</h2><h2 class="lang-hi" hidden>तरीका</h2>
+      <div class="case-content">
+        <ol class="steps lang-en">
+          <li><strong>01</strong><div><h3>Prepare</h3><p>Clean and label beakers, collect samples and allow them to reach room temperature.</p></div></li>
+          <li><strong>02</strong><div><h3>Calibrate</h3><p>Calibrate the pH meter with pH 4, 7 and 10 buffer solutions.</p></div></li>
+          <li><strong>03</strong><div><h3>Measure</h3><p>Place the clean probe in the sample, stir gently and wait for a steady reading.</p></div></li>
+          <li><strong>04</strong><div><h3>Repeat & clean</h3><p>Measure each sample three times, rinsing and drying the probe between samples.</p></div></li>
+          <li><strong>05</strong><div><h3>Analyse</h3><p>Calculate averages and ranges, compare readings with 6.5–8.5 and present the data visually.</p></div></li>
+        </ol>
+        <ol class="steps lang-hi" hidden>
+          <li><strong>01</strong><div><h3>तैयारी</h3><p>बीकर साफ़ और लेबल करें, नमूने लें और उन्हें कमरे के तापमान तक आने दें।</p></div></li>
+          <li><strong>02</strong><div><h3>कैलिब्रेशन</h3><p>pH 4, 7 और 10 बफ़र सॉल्यूशन से pH मीटर कैलिब्रेट करें।</p></div></li>
+          <li><strong>03</strong><div><h3>मापन</h3><p>साफ़ प्रोब नमूने में रखें, धीरे से हिलाएँ और स्थिर रीडिंग आने तक प्रतीक्षा करें।</p></div></li>
+          <li><strong>04</strong><div><h3>दोहराव और सफ़ाई</h3><p>हर नमूने की तीन बार माप लें और नमूनों के बीच प्रोब धोकर सुखाएँ।</p></div></li>
+          <li><strong>05</strong><div><h3>विश्लेषण</h3><p>औसत और रेंज निकालें, 6.5–8.5 से तुलना करें और डेटा विज़ुअल रूप में पेश करें।</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Sources tested</h2><h2 class="lang-hi" hidden>जाँचे गए स्रोत</h2>
+      <div class="case-content table-wrap">
+        <table><thead class="lang-en"><tr><th>Source</th><th>Typical pH</th></tr></thead><thead class="lang-hi" hidden><tr><th>स्रोत</th><th>सामान्य pH</th></tr></thead>
+        <tbody class="lang-en"><tr><td>Tap water</td><td>6.5–8.5</td></tr><tr><td>Bottled water</td><td>6.5–8.0</td></tr><tr><td>Filtered (RO) water</td><td>6.0–7.5</td></tr><tr><td>Rainwater</td><td>Usually acidic</td></tr><tr><td>Well/borehole water</td><td>Varies by minerals</td></tr><tr><td>Pond/river water</td><td>Varies by environment</td></tr><tr><td>Distilled water</td><td>Near 7</td></tr></tbody>
+        <tbody class="lang-hi" hidden><tr><td>नल का पानी</td><td>6.5–8.5</td></tr><tr><td>बोतलबंद पानी</td><td>6.5–8.0</td></tr><tr><td>फ़िल्टर (RO) पानी</td><td>6.0–7.5</td></tr><tr><td>वर्षा का पानी</td><td>आमतौर पर अम्लीय</td></tr><tr><td>कुआँ/बोरहोल पानी</td><td>खनिजों पर निर्भर</td></tr><tr><td>तालाब/नदी का पानी</td><td>पर्यावरण पर निर्भर</td></tr><tr><td>डिस्टिल्ड पानी</td><td>लगभग 7</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">What affects pH</h2><h2 class="lang-hi" hidden>pH को क्या प्रभावित करता है</h2>
+      <div class="case-content cards">
+        <article class="card lang-en"><span class="mono">01 / Minerals</span><h3>Dissolved minerals</h3><p>Calcium and magnesium commonly push pH upward and make water more basic.</p></article><article class="card lang-hi" hidden><span class="mono">01 / खनिज</span><h3>घुले हुए खनिज</h3><p>कैल्शियम और मैग्नीशियम सामान्यतः pH बढ़ाकर पानी को अधिक क्षारीय बना सकते हैं।</p></article>
+        <article class="card lang-en"><span class="mono">02 / Gases</span><h3>Dissolved carbon dioxide</h3><p>CO₂ can dissolve and form weak acid, lowering pH.</p></article><article class="card lang-hi" hidden><span class="mono">02 / गैसें</span><h3>घुली हुई कार्बन डाइऑक्साइड</h3><p>CO₂ घुलकर दुर्बल अम्ल बना सकती है और pH कम कर सकती है।</p></article>
+        <article class="card lang-en"><span class="mono">03 / Treatment</span><h3>Purification</h3><p>RO systems remove minerals and can lower or change the final pH.</p></article><article class="card lang-hi" hidden><span class="mono">03 / उपचार</span><h3>प्यूरीफिकेशन</h3><p>RO सिस्टम खनिज हटाता है और अंतिम pH कम या बदल सकता है।</p></article>
+        <article class="card lang-en"><span class="mono">04 / Environment</span><h3>Pollution & storage</h3><p>Runoff, acid rain, pipes and tanks can influence readings.</p></article><article class="card lang-hi" hidden><span class="mono">04 / पर्यावरण</span><h3>प्रदूषण और भंडारण</h3><p>अपवाह, अम्ल वर्षा, पाइप और टैंक रीडिंग को प्रभावित कर सकते हैं।</p></article>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Data, limits & safety</h2><h2 class="lang-hi" hidden>डेटा, सीमाएँ और सुरक्षा</h2>
+      <div class="case-content">
+        <p class="lang-en">Use clean containers, repeat readings and calculate averages and ranges. A worked example: readings 7.2, 7.3 and 7.1 produce an average of 7.2 and a range of 0.2.</p><p class="lang-hi" hidden>साफ़ कंटेनर इस्तेमाल करें, रीडिंग दोहराएँ और औसत व रेंज निकालें। उदाहरण: 7.2, 7.3 और 7.1 का औसत 7.2 और रेंज 0.2 है।</p>
+        <ul class="text-list lang-en"><li>Natural pond, river and well water should not be tasted or drunk during testing.</li><li>Keep electronics away from spills and wash hands after handling samples.</li><li>A pH result alone does not determine whether water is safe to drink.</li><li>Temperature and instrument quality can affect measurements.</li></ul>
+        <ul class="text-list lang-hi" hidden><li>परीक्षण के दौरान तालाब, नदी या कुएँ का पानी न चखें और न पीएँ।</li><li>इलेक्ट्रॉनिक उपकरणों को छलकने से बचाएँ और नमूने छूने के बाद हाथ धोएँ।</li><li>केवल pH यह नहीं बताता कि पानी पीने के लिए सुरक्षित है।</li><li>तापमान और उपकरण की गुणवत्ता मापन को प्रभावित कर सकती है।</li></ul>
+        <blockquote class="quote lang-en">“Careful measurement and honest limits make a small investigation meaningful.”</blockquote><blockquote class="quote lang-hi" hidden>“सावधान मापन और ईमानदार सीमाएँ एक छोटे अध्ययन को अर्थपूर्ण बनाती हैं।”</blockquote>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap mono"><span>© 2026 Chandramani</span><a class="lang-en" href="../../index.html#work">Back to portfolio ↗</a><a class="lang-hi" href="../../index.html#work" hidden>पोर्टफ़ोलियो पर वापस ↗</a></footer>
+  <script>
+    const languageButtons=document.querySelectorAll('[data-language]');
+    function setLanguage(language){
+      document.querySelectorAll('.lang-en').forEach(el=>el.hidden=language!== 'en');
+      document.querySelectorAll('.lang-hi').forEach(el=>el.hidden=language!== 'hi');
+      languageButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
+      document.documentElement.lang=language;
+    }
+    languageButtons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.language)));
+  </script>
+</body>
+</html>

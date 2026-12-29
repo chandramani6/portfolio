@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Chandramani's portfolio — a science student curious about how the world works.">
+  <title>Chandramani — Science Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f5ef;
+      --ink: #171916;
+      --muted: #65675f;
+      --line: #d9d9cf;
+      --orange: #f15b38;
+      --lime: #d5f36a;
+      --blue: #3459df;
+      --mono: "DM Mono", monospace;
+      --sans: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1320px, calc(100% - 96px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+
+    .topbar {
+      position: absolute;
+      z-index: 3;
+      inset: 0 0 auto;
+      display: flex;
+      height: 86px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(23, 25, 22, .14);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 700; }
+    .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; background: var(--ink); color: var(--lime); font-size: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 38px; font-size: 13px; }
+    .nav-links a:not(.nav-contact) { transition: color .2s ease; }
+    .nav-links a:not(.nav-contact):hover { color: var(--orange); }
+    .nav-contact { display: inline-flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--ink); padding: 8px 0; }
+    .nav-contact span { color: var(--orange); font-size: 18px; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(850px, 100svh);
+      min-height: max(720px, 100svh);
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(23, 25, 22, .16) .7px, transparent .7px);
+      background-size: 19px 19px;
+    }
+    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; padding-top: 82px; pointer-events: none; }
+    .hero-content a, .hero-content button { pointer-events: auto; }
+    .hero-copy { max-width: 700px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 25px; color: var(--muted); font-size: 11px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #64a74c; box-shadow: 0 0 0 4px rgba(100, 167, 76, .13); }
+    h1 { max-width: 690px; margin: 0; font-size: clamp(58px, 7vw, 100px); font-weight: 500; line-height: .91; letter-spacing: -.065em; }
+    h1 .accent { color: var(--orange); }
+    .hero-bottom { display: flex; max-width: 650px; align-items: end; justify-content: space-between; gap: 28px; margin-top: 39px; }
+    .hero-intro { max-width: 335px; margin: 0; color: #4e5049; font-size: 16px; line-height: 1.65; }
+    .text-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid var(--ink); font-size: 13px; white-space: nowrap; }
+    .text-link b { color: var(--orange); font-size: 19px; font-weight: 400; transition: transform .2s ease; }
+    .text-link:hover b { transform: translate(3px, -3px); }
+    .hero-controls { display: inline-flex; gap: 3px; margin-top: 23px; padding: 3px; border: 1px solid var(--line); background: rgba(246, 245, 239, .84); }
+    .hero-controls button { border: 0; padding: 9px 13px; background: transparent; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; cursor: pointer; }
+    .hero-controls button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
+    .hero-controls button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .hero-index { position: absolute; right: 0; bottom: 37px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+    .hero-index::before { width: 35px; height: 1px; background: var(--muted); content: ""; }
+    .scene-note { position: absolute; right: max(50px, calc((100vw - 1320px) / 2)); top: 28%; z-index: 1; color: var(--muted); font-size: 9px; writing-mode: vertical-rl; }
+
+    .section { padding-block: 120px; }
+    .section-head { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: 40px; margin-bottom: 62px; }
+    .section-kicker { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .section-title { max-width: 720px; margin: 0; font-size: clamp(40px, 5.3vw, 72px); font-weight: 500; line-height: .99; letter-spacing: -.055em; }
+    .section-title em { color: var(--blue); font-style: normal; }
+
+    .work { border-top: 1px solid var(--line); }
+    .project { display: grid; grid-template-columns: 1.35fr .65fr; gap: 7.5%; align-items: center; padding: 34px 0 42px; border-bottom: 1px solid var(--line); }
+    .project:nth-child(even) { grid-template-columns: .65fr 1.35fr; }
+    .project:nth-child(even) .project-visual { order: 2; }
+    .project-visual { position: relative; min-width: 0; width: 100%; overflow: hidden; aspect-ratio: 1.52; background: #e7e5dc; }
+    .project-info { min-width: 0; }
+    .project-visual img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .project:hover .project-visual img { transform: scale(1.035); }
+    .project-visual::after { position: absolute; inset: 0; border: 1px solid rgba(23, 25, 22, .1); content: ""; pointer-events: none; }
+    .project-info { padding-block: 12px; }
+    .project-number { color: var(--muted); font-size: 10px; }
+    .project-info h3 { margin: 25px 0 12px; font-size: clamp(29px, 3.2vw, 43px); font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+    .project-info p { max-width: 335px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
+    .tags span { padding: 7px 9px; border: 1px solid var(--line); border-radius: 2px; color: #4e5049; font-size: 9px; }
+    .project-arrow { display: inline-grid; width: 36px; height: 36px; margin-top: 27px; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font-size: 17px; transition: background .2s ease, color .2s ease; }
+    .project-arrow:hover { background: var(--ink); color: var(--lime); }
+
+    .about { background: #e8e9df; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13%; align-items: start; }
+    .about h2 { margin: 0; font-size: clamp(43px, 5.5vw, 74px); font-weight: 500; line-height: .98; letter-spacing: -.06em; }
+    .about h2 span { color: var(--orange); }
+    .about-copy { padding-top: 6px; }
+    .about-copy p { margin: 0 0 21px; color: #4e5049; font-size: 16px; line-height: 1.75; }
+    .about-copy strong { color: var(--ink); font-weight: 600; }
+    .education { margin-top: 35px; border-top: 1px solid #c9cbc0; }
+    .education-item { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 17px 0; border-bottom: 1px solid #c9cbc0; }
+    .education-year { color: var(--muted); font-size: 9px; }
+    .education-detail h3 { margin: 0 0 5px; font-size: 15px; font-weight: 600; }
+    .education-detail p { margin: 0; font-size: 12px; line-height: 1.55; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin-top: 35px; border-top: 1px solid #c9cbc0; }
+    .skill { display: flex; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid #c9cbc0; font-size: 12px; }
+    .skill span:last-child { color: var(--muted); font-family: var(--mono); font-size: 9px; }
+
+    .office-skills { background: #f0efe7; }
+    .office-skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .office-skill-card { min-height: 190px; padding: 28px; border: 1px solid var(--line); background: var(--paper); }
+    .office-skill-card h3 { margin: 34px 0 12px; font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
+    .office-skill-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .office-skill-number { color: var(--orange); font-size: 10px; }
+
+    .contact { position: relative; overflow: hidden; padding-block: 105px 45px; background: var(--orange); }
+    .contact::after { position: absolute; top: -150px; right: -40px; width: 380px; height: 380px; border: 1px solid rgba(23, 25, 22, .24); border-radius: 50%; box-shadow: 0 0 0 38px rgba(23, 25, 22, .035), 0 0 0 76px rgba(23, 25, 22, .035); content: ""; pointer-events: none; }
+    .contact-inner { position: relative; z-index: 1; }
+    .contact-kicker { margin: 0 0 23px; font-size: 10px; }
+    .contact h2 { max-width: 850px; margin: 0; font-size: clamp(55px, 9.5vw, 126px); font-weight: 500; line-height: .88; letter-spacing: -.07em; }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 39px; }
+    .email-link { display: inline-flex; align-items: center; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: clamp(16px, 2vw, 22px); }
+    .email-link span { font-size: 22px; }
+    .socials { display: flex; gap: 23px; font-size: 12px; }
+    .socials a { display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid transparent; }
+    .socials a:hover { border-color: var(--ink); }
+    .social-icon { width: 18px; height: 18px; flex: 0 0 18px; }
+    .footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 100px; padding-top: 16px; border-top: 1px solid rgba(23, 25, 22, .3); color: rgba(23, 25, 22, .72); font-size: 9px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 40px); }
+      .topbar { height: 70px; }
+      .nav-links { gap: 17px; font-size: 11px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .brand { font-size: 13px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .hero { min-height: 760px; min-height: 100svh; max-height: 900px; align-items: flex-start; }
+      .hero-content { padding-top: clamp(155px, 22vh, 205px); }
+      .hero-copy { max-width: 560px; }
+      .eyebrow { margin-bottom: 20px; font-size: 9px; }
+      h1 { max-width: 540px; font-size: clamp(44px, 11vw, 80px); }
+      .hero-bottom { max-width: 510px; align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 25px; }
+      .hero-intro { max-width: 290px; font-size: 14px; }
+      .scene-note { top: auto; right: 21px; bottom: 80px; font-size: 8px; }
+      .hero-index { bottom: 28px; font-size: 9px; }
+      .section { padding-block: 82px; }
+      .section-head { grid-template-columns: 1fr; gap: 20px; margin-bottom: 39px; }
+      .section-kicker { margin: 0; }
+      .project, .project:nth-child(even) { grid-template-columns: 1fr; gap: 20px; padding-block: 22px 29px; }
+      .project:nth-child(even) .project-visual { order: initial; }
+      .project-visual { aspect-ratio: 1.35; }
+      .project-info h3 { margin-top: 16px; }
+      .project-arrow { margin-top: 18px; }
+      .about-grid { grid-template-columns: 1fr; gap: 34px; }
+      .about-copy p { font-size: 14px; }
+      .education-item { grid-template-columns: 92px 1fr; }
+      .office-skills-grid { grid-template-columns: 1fr; }
+      .contact { padding-top: 78px; }
+      .contact::after { top: -90px; right: -190px; width: 330px; height: 330px; }
+      .contact-row { align-items: flex-start; flex-direction: column; margin-top: 31px; }
+      .footer { margin-top: 75px; }
+    }
+
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav-links { gap: 13px; }
+      .nav-links a:first-child { display: none; }
+      .hero-content { padding-top: 165px; }
+      h1 { font-size: 42px; }
+      .skills { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; gap: 8px; }
+    }
+
+    @media (max-width: 1100px) and (min-width: 761px) {
+      .wrap { width: calc(100% - 64px); }
+      .project, .project:nth-child(even) {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .project:nth-child(even) .project-visual { order: 2; }
+      .project-info h3 { font-size: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#home" aria-label="Chandramani, home"><span class="brand-mark">CM</span><span>Chandramani</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#office-skills">Office Skills</a>
+      <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <p class="eyebrow mono"><span class="status-dot"></span> Science student & curious learner</p>
+          <h1 id="hero-title">Hi, I'm<br><span class="accent">Chandramani.</span></h1>
+          <div class="hero-bottom">
+            <p class="hero-intro">I'm a science student curious about how the world works, from tiny particles to the bigger systems around us.</p>
+            <a class="text-link" href="#work">Explore selected work <b aria-hidden="true">↘</b></a>
+          </div>
+          <div class="hero-controls" role="group" aria-label="Choose a 3D science model">
+            <button type="button" data-model="atom" aria-pressed="true">Atom</button>
+            <button type="button" data-model="cell" aria-pressed="false">Biology cell</button>
+          </div>
+        </div>
+      </div>
+      <span class="scene-note mono" id="scene-note">Atom model / orbit</span>
+      <span class="hero-index mono">01 / 04</span>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <p class="section-kicker mono">01 — Science & Microsoft Office projects</p>
+        <h2 class="section-title" id="work-title">My work</h2>
+      </div>
+      <div class="work">
+        <article class="project">
+          <a class="project-visual" href="projects/biology/biology-projects.html" aria-label="View Biology projects">
+            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1400&q=85" alt="Biology laboratory" loading="lazy">
+          </a>
+          <div class="project-info">
+            <span class="project-number mono">01 / Biology — projects</span>
+            <h3>Biology</h3>
+            <p>Microscope, plant cell, and human body projects with observations and structured study notes.</p>
+            <div class="tags"><span>Observation</span><span>Cell Biology</span><span>Human Biology</span></div>
+            <a class="project-arrow" href="projects/biology/biology-projects.html" aria-label="View Biology projects">↗</a>
+          </div>
+        </article>
+        <article class="project">
+          <a class="project-visual" href="projects/ms-word/word-projects.html" aria-label="View Microsoft Word projects">
+            <img src="assets/word-document-project.png" alt="Word Document project" loading="lazy">
+          </a>
+          <div class="project-info">
+            <span class="project-number mono">04 / Microsoft Office — project</span>
+            <h3>MS Word Projects</h3>
+            <p>A professionally formatted document with structured headings, tables, page setup, and clear visual hierarchy.</p>
+            <div class="tags"><span>Microsoft Word</span><span>Formatting</span><span>Document</span></div>
+            <a class="project-arrow" href="projects/ms-word/word-projects.html" aria-label="View MS Word projects">↗</a>
+          </div>
+        </article>
+        <article class="project">
+          <a class="project-visual" href="projects/google-workspace/google-workspace-projects.html" aria-label="View Google Workspace projects">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=85" alt="Google Workspace project planning" loading="lazy">
+          </a>
+          <div class="project-info">
+            <span class="project-number mono">05 / Google Workspace — projects</span>
+            <h3>Google Workspace</h3>
+            <p>Projects using Google Docs, Sheets, and Slides for documents, tracking, and presentations.</p>
+            <div class="tags"><span>Google Docs</span><span>Sheets</span><span>Slides</span></div>
+            <a class="project-arrow" href="projects/google-workspace/google-workspace-projects.html" aria-label="View Google Workspace projects">↗</a>
+          </div>
+        </article>
+        <article class="project">
+          <a class="project-visual" href="projects/accounting/accounting-projects.html" aria-label="View Accounting projects">
+            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1400&q=85" alt="Accounting and finance" loading="lazy">
+          </a>
+          <div class="project-info">
+            <span class="project-number mono">06 / Accounting — projects</span>
+            <h3>Accounting</h3>
+            <p>Cash flow, expense records, and monthly budget projects presented in clear structured formats.</p>
+            <div class="tags"><span>Cash Flow</span><span>Ledger</span><span>Budget</span></div>
+            <a class="project-arrow" href="projects/accounting/accounting-projects.html" aria-label="View Accounting projects">↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="about-grid wrap">
+        <div>
+          <p class="section-kicker mono">02 — A little about me</p>
+          <h2 id="about-title">Good work<br>starts with<br><span>good questions.</span></h2>
+        </div>
+        <div class="about-copy">
+          <p>I'm Chandramani, a science student who loves asking questions and exploring <strong>how the world works.</strong></p>
+          <p>I'm always learning, connecting ideas, and looking for clear ways to share what I discover.</p>
+          <div class="education" id="education" aria-label="Education">
+            <article class="education-item">
+              <p class="education-year mono">2023</p>
+              <div class="education-detail">
+                <h3>Class 12th</h3>
+                <p>Passed Class 12th in 2023.</p>
+              </div>
+            </article>
+            <article class="education-item">
+              <p class="education-year mono">Running</p>
+              <div class="education-detail">
+                <h3>Bachelor of Science (B.Sc.)</h3>
+                <p>Currently pursuing B.Sc.</p>
+              </div>
+            </article>
+            <article class="education-item">
+              <p class="education-year mono">Running</p>
+              <div class="education-detail">
+                <h3>Diploma in Computer Applications (DCA)</h3>
+                <p>Currently pursuing DCA with practical knowledge of computers and applications.</p>
+              </div>
+            </article>
+          </div>
+          <div class="skills" aria-label="Skills">
+            <div class="skill"><span>Scientific observation</span><span>01</span></div>
+            <div class="skill"><span>Research & note-taking</span><span>02</span></div>
+            <div class="skill"><span>Data interpretation</span><span>03</span></div>
+            <div class="skill"><span>Experimental method</span><span>04</span></div>
+            <div class="skill"><span>Critical thinking</span><span>05</span></div>
+            <div class="skill"><span>Team collaboration</span><span>06</span></div>
+            <div class="skill"><span>Computer operations</span><span>07</span></div>
+            <div class="skill"><span>Internet & email</span><span>08</span></div>
+            <div class="skill"><span>File & document management</span><span>09</span></div>
+            <div class="skill"><span>Typing</span><span>10</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section office-skills" id="office-skills" aria-labelledby="office-skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker mono">03 — Computer applications</p>
+          <h2 class="section-title" id="office-skills-title">Microsoft Office<br><em>skills.</em></h2>
+        </div>
+        <div class="office-skills-grid">
+          <article class="office-skill-card">
+            <span class="office-skill-number mono">01 / Word</span>
+            <h3>Microsoft Word</h3>
+            <p>Document formatting, tables, headers and footers, page setup, lists, and basic editing.</p>
+          </article>
+          <article class="office-skill-card">
+            <span class="office-skill-number mono">02 / Excel</span>
+            <h3>Microsoft Excel</h3>
+            <p>Spreadsheets, formatting, formulas, basic functions, sorting, filtering, and charts.</p>
+          </article>
+          <article class="office-skill-card">
+            <span class="office-skill-number mono">03 / PowerPoint</span>
+            <h3>Microsoft PowerPoint</h3>
+            <p>Presentation design, slides, text and image layout, transitions, and basic animations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="contact" id="contact">
+      <div class="contact-inner wrap">
+        <p class="contact-kicker mono">04 — Have a good one in mind?</p>
+        <h2>Let's make<br>it matter.</h2>
+        <div class="contact-row">
+          <a class="email-link" href="mailto:chandramani.student@visionitinstitute.com">chandramani.student@visionitinstitute.com <span aria-hidden="true">↗</span></a>
+          <div class="socials"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://www.instagram.com/__its__chandu__00/" target="_blank" rel="noreferrer" aria-label="Instagram: @__its__chandu__00"><svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="footer mono"><span>© 2026 Chandramani</span><span>Made with curiosity, everywhere.</span></div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.querySelector('#hero-canvas');
+    const hero = document.querySelector('.hero');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    try {
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+      renderer.setSize(hero.clientWidth, hero.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, hero.clientWidth / hero.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 9);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 4.2);
+      keyLight.position.set(-4, 5, 7);
+      scene.add(keyLight);
+      const fillLight = new THREE.PointLight(0x7d99ff, 30, 18);
+      fillLight.position.set(4, -2, 4);
+      scene.add(fillLight);
+
+      const atom = new THREE.Group();
+      const orbitalRings = [];
+      const orbitalSpecs = [
+        { tilt: [0, 0, 0], color: 0xd5f36a, speed: 0.0011, phase: 0 },
+        { tilt: [1.15, 0.72, 0], color: 0x3459df, speed: -0.00085, phase: 2.1 },
+        { tilt: [-0.9, 0.65, 1.05], color: 0xf15b38, speed: 0.00072, phase: 4.2 }
+      ];
+
+      orbitalSpecs.forEach((spec) => {
+        const orbital = new THREE.Group();
+        orbital.rotation.set(...spec.tilt);
+
+        const orbitMaterial = new THREE.MeshStandardMaterial({
+          color: spec.color,
+          emissive: spec.color,
+          emissiveIntensity: 0.18,
+          metalness: 0.25,
+          roughness: 0.32,
+          transparent: true,
+          opacity: 0.76
+        });
+        const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.018, 8, 160), orbitMaterial);
+        orbital.add(orbit);
+
+        const electronMaterial = new THREE.MeshPhysicalMaterial({
+          color: spec.color,
+          metalness: 0.22,
+          roughness: 0.18,
+          clearcoat: 1
+        });
+        const electron = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), electronMaterial);
+        orbital.add(electron);
+        atom.add(orbital);
+        orbitalRings.push({ electron, speed: spec.speed, phase: spec.phase });
+      });
+
+      const nucleusPositions = [
+        [0, 0, 0], [0.19, 0.16, 0.08], [-0.2, 0.08, -0.1], [0.04, -0.2, -0.12]
+      ];
+      const nucleusColors = [0xf15b38, 0x3459df, 0xd5f36a, 0xf15b38];
+      nucleusPositions.forEach((position, index) => {
+        const particle = new THREE.Mesh(
+          new THREE.SphereGeometry(0.27, 28, 20),
+          new THREE.MeshPhysicalMaterial({ color: nucleusColors[index], metalness: 0.25, roughness: 0.2, clearcoat: 1 })
+        );
+        particle.position.set(...position);
+        atom.add(particle);
+      });
+
+      atom.position.set(2.2, 0.1, 0);
+      scene.add(atom);
+
+      const cell = new THREE.Group();
+      const membrane = new THREE.Mesh(
+        new THREE.SphereGeometry(1.48, 64, 48),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x3459df,
+          emissive: 0x172a78,
+          emissiveIntensity: 0.12,
+          transparent: true,
+          opacity: 0.24,
+          roughness: 0.16,
+          transmission: 0.15,
+          thickness: 0.2,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        })
+      );
+      membrane.scale.set(1.18, 0.94, 0.88);
+      cell.add(membrane);
+
+      const membraneOutline = new THREE.Mesh(
+        new THREE.SphereGeometry(1.49, 48, 36),
+        new THREE.MeshBasicMaterial({ color: 0x3459df, wireframe: true, transparent: true, opacity: 0.19 })
+      );
+      membraneOutline.scale.copy(membrane.scale);
+      cell.add(membraneOutline);
+
+      const cytoplasm = new THREE.Mesh(
+        new THREE.SphereGeometry(1.15, 48, 36),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xd5f36a,
+          emissive: 0x6d7d23,
+          emissiveIntensity: 0.08,
+          transparent: true,
+          opacity: 0.14,
+          roughness: 0.28,
+          side: THREE.DoubleSide,
+          depthWrite: false
+        })
+      );
+      cytoplasm.scale.set(1.18, 0.91, 0.88);
+      cell.add(cytoplasm);
+
+      const nucleus = new THREE.Mesh(
+        new THREE.SphereGeometry(0.47, 48, 36),
+        new THREE.MeshPhysicalMaterial({ color: 0xf15b38, emissive: 0x742313, emissiveIntensity: 0.12, roughness: 0.22, clearcoat: 0.9 })
+      );
+      nucleus.position.set(-0.24, 0.1, 0.28);
+      cell.add(nucleus);
+
+      const nuclearEnvelope = new THREE.Mesh(
+        new THREE.SphereGeometry(0.49, 32, 24),
+        new THREE.MeshBasicMaterial({ color: 0xffbea9, wireframe: true, transparent: true, opacity: 0.32 })
+      );
+      nuclearEnvelope.position.copy(nucleus.position);
+      cell.add(nuclearEnvelope);
+
+      const nucleolus = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 28, 20),
+        new THREE.MeshPhysicalMaterial({ color: 0x3459df, emissive: 0x18265e, emissiveIntensity: 0.16, roughness: 0.22, clearcoat: 1 })
+      );
+      nucleolus.position.set(-0.12, 0.12, 0.67);
+      cell.add(nucleolus);
+
+      const mitochondriaMaterial = new THREE.MeshPhysicalMaterial({ color: 0xff7250, emissive: 0x632313, emissiveIntensity: 0.12, roughness: 0.24, clearcoat: 0.8 });
+      [[0.77, 0.42, 0.34, 0.45], [0.72, -0.48, 0.18, -0.55], [-0.78, -0.48, 0.12, 0.75]].forEach(([x, y, z, rotation]) => {
+        const mitochondrion = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.28, 8, 16), mitochondriaMaterial);
+        mitochondrion.position.set(x, y, z);
+        mitochondrion.rotation.z = rotation;
+        mitochondrion.scale.set(1, 1, 0.72);
+        cell.add(mitochondrion);
+        for (let i = -1; i <= 1; i++) {
+          const crista = new THREE.Mesh(
+            new THREE.TorusGeometry(0.105, 0.012, 6, 20, Math.PI * 0.8),
+            new THREE.MeshBasicMaterial({ color: 0xffc1ad })
+          );
+          crista.position.set(x, y + i * 0.09, z + 0.08);
+          crista.rotation.z = rotation + Math.PI / 2;
+          crista.scale.set(0.9, 0.6, 1);
+          cell.add(crista);
+        }
+      });
+
+      for (let i = 0; i < 5; i++) {
+        const golgi = new THREE.Mesh(
+          new THREE.TorusGeometry(0.22 - i * 0.018, 0.018, 8, 32, Math.PI * 1.35),
+          new THREE.MeshStandardMaterial({ color: 0x3459df, emissive: 0x172766, emissiveIntensity: 0.18, roughness: 0.26 })
+        );
+        golgi.position.set(-0.75, 0.52 - i * 0.055, 0.32);
+        golgi.rotation.set(0.15, 0.35, i * 0.07);
+        golgi.scale.set(1.35, 0.72, 1);
+        cell.add(golgi);
+      }
+
+      const erMaterial = new THREE.MeshBasicMaterial({ color: 0x5fae55, transparent: true, opacity: 0.65 });
+      for (let i = 0; i < 7; i++) {
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.95 + i * 0.03, 0.78 - i * 0.06, -0.12),
+          new THREE.Vector3(-0.62 + i * 0.03, 0.68 - i * 0.06, 0.04),
+          new THREE.Vector3(-0.45 + i * 0.03, 0.38 - i * 0.055, 0.2)
+        ]);
+        cell.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.018, 6, false), erMaterial));
+      }
+
+      const ribosomeMaterial = new THREE.MeshStandardMaterial({ color: 0x6a66dc, emissive: 0x27236d, emissiveIntensity: 0.22 });
+      const ribosomePositions = [[0.02, 0.68, 0.48], [0.22, 0.56, 0.44], [0.48, 0.7, 0.18], [-0.05, -0.72, 0.45], [0.42, -0.72, 0.36], [0.93, 0.02, -0.05]];
+      ribosomePositions.forEach(([x, y, z]) => {
+        const ribosome = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), ribosomeMaterial);
+        ribosome.position.set(x, y, z);
+        cell.add(ribosome);
+      });
+
+      [[0.05, -0.35, 0.7], [0.98, 0.02, -0.22], [-0.95, 0.02, 0.28]].forEach(([x, y, z], index) => {
+        const vesicle = new THREE.Mesh(
+          new THREE.SphereGeometry(index === 0 ? 0.11 : 0.085, 20, 14),
+          new THREE.MeshPhysicalMaterial({ color: index === 0 ? 0xd5f36a : 0x9eaef5, transparent: true, opacity: 0.82, roughness: 0.22 })
+        );
+        vesicle.position.set(x, y, z);
+        cell.add(vesicle);
+      });
+
+      cell.position.copy(atom.position);
+      scene.add(cell);
+      cell.visible = false;
+
+      const modelButtons = document.querySelectorAll('.hero-controls button');
+      const sceneNote = document.querySelector('#scene-note');
+      modelButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const showCell = button.dataset.model === 'cell';
+          atom.visible = !showCell;
+          cell.visible = showCell;
+          sceneNote.textContent = showCell ? 'Nucleus · mitochondria · Golgi · ER' : 'Atom model / orbit';
+          modelButtons.forEach((modelButton) => {
+            modelButton.setAttribute('aria-pressed', String(modelButton === button));
+          });
+          renderer.render(scene, camera);
+        });
+      });
+
+      const pointer = { x: 0, y: 0 };
+      window.addEventListener('pointermove', (event) => {
+        pointer.x = (event.clientX / window.innerWidth - 0.5) * 0.35;
+        pointer.y = (event.clientY / window.innerHeight - 0.5) * 0.22;
+      }, { passive: true });
+
+      function resize() {
+        const width = hero.clientWidth;
+        const height = hero.clientHeight;
+        renderer.setSize(width, height);
+        camera.aspect = width / height;
+        camera.position.z = width < 760 ? 10 : 9;
+        atom.position.x = width < 760 ? 0.1 : 2.2;
+        atom.position.y = width < 760 ? -1.25 : 0.1;
+        atom.scale.setScalar(width < 760 ? 0.72 : 1);
+        cell.position.x = width < 760 ? 0.1 : 2.2;
+        cell.position.y = width < 760 ? -1.45 : 0.1;
+        cell.scale.setScalar(width < 760 ? 0.72 : 1);
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      function render(time) {
+        if (!reducedMotion) {
+          atom.rotation.y = time * 0.00018 + pointer.x;
+          atom.rotation.x = Math.sin(time * 0.00024) * 0.1 + pointer.y;
+          orbitalRings.forEach(({ electron, speed, phase }) => {
+            const angle = time * speed + phase;
+            electron.position.set(Math.cos(angle) * 1.58, Math.sin(angle) * 1.58, 0);
+          });
+          cell.rotation.y = -time * 0.00012 + pointer.x * 0.7;
+          cell.rotation.x = Math.sin(time * 0.0002) * 0.08 + pointer.y * 0.7;
+        }
+        renderer.render(scene, camera);
+        if (!reducedMotion) requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    } catch (error) {
+      canvas.hidden = true;
+      console.warn('3D scene could not be initialized.', error);
+    }
+  </script>
+</body>
+</html>

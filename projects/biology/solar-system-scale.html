@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solar System Scale — a scale-model astronomy project by Chandramani.">
+  <title>Solar System Scale — Chandramani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f6f5ef; --ink:#171916; --muted:#65675f; --line:#d9d9cf; --orange:#f15b38; --lime:#d5f36a; --blue:#3459df; --mono:"DM Mono",monospace; --sans:"Space Grotesk",sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1320px,calc(100% - 96px)); margin-inline:auto; }
+    .mono { font-family:var(--mono); text-transform:uppercase; letter-spacing:.04em; }
+    .topbar { display:flex; height:86px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:11px; font-size:15px; font-weight:700; }
+    .brand-mark { display:grid; width:31px; height:31px; place-items:center; background:var(--ink); color:var(--lime); font-size:12px; }
+    .topbar-actions { display:flex; align-items:center; gap:24px; }
+    .language-switch { display:inline-flex; gap:3px; padding:3px; border:1px solid var(--line); }
+    .language-switch button { border:0; padding:7px 9px; background:transparent; color:var(--muted); font:9px var(--mono); cursor:pointer; }
+    .language-switch button[aria-pressed="true"] { background:var(--ink); color:var(--lime); }
+    .back-link { padding-bottom:7px; border-bottom:1px solid var(--ink); font-size:13px; }
+    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:72px; align-items:end; padding-block:85px 70px; }
+    .kicker { margin:0 0 24px; color:var(--muted); font-size:10px; }
+    h1 { margin:0; font-size:clamp(58px,8vw,112px); font-weight:500; line-height:.88; letter-spacing:-.065em; }
+    h1 span { color:var(--orange); }
+    .hero-summary { margin:0 0 8px; color:#4e5049; font-size:17px; line-height:1.7; }
+    .hero-image { width:100%; height:440px; object-fit:cover; background:#e7e5dc; }
+    .project-meta { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); }
+    .meta-item { padding:20px 22px 18px 0; }
+    .meta-item:not(:last-child) { border-right:1px solid var(--line); }
+    .meta-item:not(:first-child) { padding-left:22px; }
+    .meta-item span { display:block; margin-bottom:8px; color:var(--muted); font-size:9px; }
+    .meta-item strong { font-size:14px; font-weight:500; }
+    .case-section { display:grid; grid-template-columns:250px 1fr; gap:70px; padding-block:86px; border-bottom:1px solid var(--line); }
+    .case-section h2 { margin:0; font-size:36px; font-weight:500; line-height:1; letter-spacing:-.045em; }
+    .case-content { max-width:780px; }
+    .case-content p { margin:0 0 19px; color:#4e5049; font-size:16px; line-height:1.75; }
+    .case-content p:last-child { margin-bottom:0; }
+    .goals { display:grid; grid-template-columns:1fr 1fr; gap:12px 28px; margin:26px 0 0; padding:0; list-style:none; counter-reset:goals; }
+    .goals li { position:relative; padding:15px 0 15px 38px; border-top:1px solid var(--line); color:#4e5049; line-height:1.5; counter-increment:goals; }
+    .goals li::before { position:absolute; left:0; color:var(--orange); content:"0" counter(goals); font-family:var(--mono); font-size:9px; }
+    .steps { margin:0; padding:0; list-style:none; }
+    .steps li { display:grid; grid-template-columns:70px 1fr; gap:20px; padding:21px 0; border-top:1px solid var(--line); }
+    .steps strong { color:var(--orange); font-family:var(--mono); font-size:10px; }
+    .steps h3 { margin:0 0 7px; font-size:18px; }
+    .steps p { margin:0; font-size:15px; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { padding:13px 14px; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:#e8e9df; font-family:var(--mono); font-size:9px; text-transform:uppercase; }
+    tr:last-child td { border-bottom:0; }
+    .cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { min-height:180px; padding:27px; border:1px solid var(--line); background:#eeede5; }
+    .card span { color:var(--orange); font-size:10px; }
+    .card h3 { margin:25px 0 10px; font-size:21px; }
+    .card p { margin:0; font-size:14px; line-height:1.65; }
+    .text-list { margin:0; padding:0; list-style:none; }
+    .text-list li { padding:16px 0; border-top:1px solid var(--line); color:#4e5049; line-height:1.55; }
+    .quote { margin:58px 0 0; padding:36px 40px; border-left:5px solid var(--lime); background:#e8e9df; font-size:clamp(21px,3vw,34px); line-height:1.25; letter-spacing:-.035em; }
+    .footer { display:flex; justify-content:space-between; padding-block:38px 50px; color:var(--muted); font-size:9px; }
+    [hidden] { display:none !important; }
+    @media (max-width:760px) {
+      .wrap { width:calc(100% - 40px); }
+      .topbar { height:70px; }
+      .topbar-actions { gap:12px; }
+      .back-link { font-size:11px; }
+      .hero { grid-template-columns:1fr; gap:36px; padding-block:58px 45px; }
+      .hero-image { height:300px; }
+      .project-meta { grid-template-columns:1fr 1fr; }
+      .meta-item:nth-child(2) { border-right:0; }
+      .meta-item:nth-child(3),.meta-item:nth-child(4) { border-top:1px solid var(--line); }
+      .meta-item:nth-child(3) { padding-left:0; }
+      .case-section { grid-template-columns:1fr; gap:28px; padding-block:58px; }
+      .goals,.cards { grid-template-columns:1fr; }
+      .steps li { grid-template-columns:55px 1fr; }
+      .footer { gap:15px; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="../../index.html" aria-label="Chandramani, portfolio home"><span class="brand-mark">CM</span><span>Chandramani</span></a>
+    <div class="topbar-actions">
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" data-language="en" aria-pressed="true">English</button>
+        <button type="button" data-language="hi" aria-pressed="false">हिंदी</button>
+      </div>
+      <a class="back-link lang-en" href="../../index.html#work">← Back to work</a>
+      <a class="back-link lang-hi" href="../../index.html#work" hidden>← काम पर वापस</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="kicker mono lang-en">02 / Astronomy — sample case study</p>
+        <p class="kicker mono lang-hi" hidden>02 / खगोल विज्ञान — सैंपल केस स्टडी</p>
+        <h1 class="lang-en">Solar System <span>Scale.</span></h1>
+        <h1 class="lang-hi" hidden>सोलर सिस्टम <span>स्केल.</span></h1>
+      </div>
+      <p class="hero-summary lang-en">A model-based study comparing planetary size, relative distances and orbits using one consistent scale.</p>
+      <p class="hero-summary lang-hi" hidden>एक मॉडल-आधारित अध्ययन जो एक समान पैमाने का उपयोग करके ग्रहों के आकार, सापेक्ष दूरियों और कक्षाओं की तुलना करता है।</p>
+      <img class="hero-image" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1400&q=85" alt="Earth viewed from space">
+    </section>
+
+    <section class="project-meta wrap" aria-label="Project details">
+      <div class="meta-item"><span class="mono lang-en">Category</span><span class="mono lang-hi" hidden>श्रेणी</span><strong class="lang-en">Astronomy</strong><strong class="lang-hi" hidden>खगोल विज्ञान</strong></div>
+      <div class="meta-item"><span class="mono lang-en">Format</span><span class="mono lang-hi" hidden>प्रारूप</span><strong class="lang-en">Scale model</strong><strong class="lang-hi" hidden>स्केल मॉडल</strong></div>
+      <div class="meta-item"><span class="mono lang-en">Focus</span><span class="mono lang-hi" hidden>मुख्य विषय</span><strong class="lang-en">Size & distance</strong><strong class="lang-hi" hidden>आकार और दूरी</strong></div>
+      <div class="meta-item"><span class="mono lang-en">Project type</span><span class="mono lang-hi" hidden>प्रोजेक्ट प्रकार</span><strong class="lang-en">Sample study</strong><strong class="lang-hi" hidden>सैंपल अध्ययन</strong></div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">About the project</h2><h2 class="lang-hi" hidden>प्रोजेक्ट का सारांश</h2>
+      <div class="case-content lang-en">
+        <p>Solar System Scale is a model-based study of planetary sizes, distances and orbital periods. Most solar-system pictures are not to scale, so they can create a misleading sense of distance and size.</p>
+        <p>This project uses one consistent scale to compare the Sun and planets, explain the method, and present the results in simple, visual language.</p>
+      </div>
+      <div class="case-content lang-hi" hidden>
+        <p>सोलर सिस्टम स्केल ग्रहों के आकार, दूरी और कक्षीय अवधि का मॉडल-आधारित अध्ययन है। सौरमंडल की ज़्यादातर तस्वीरें सही पैमाने पर नहीं होतीं, इसलिए वे आकार और दूरी की गलत धारणा दे सकती हैं।</p>
+        <p>यह प्रोजेक्ट सूर्य और ग्रहों की तुलना के लिए एक निष्पक्ष पैमाना इस्तेमाल करता है और तरीक़े तथा नतीजों को सरल, विज़ुअल भाषा में समझाता है।</p>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Goals</h2><h2 class="lang-hi" hidden>लक्ष्य</h2>
+      <div class="case-content">
+        <ul class="goals lang-en">
+          <li>Compare the Sun and planets using one scale.</li><li>Compare distances from the Sun.</li><li>Show how distance affects a planet's year.</li><li>Explain why most solar-system images are not to scale.</li><li>Present calculations clearly and visually.</li>
+        </ul>
+        <ul class="goals lang-hi" hidden>
+          <li>सूर्य और ग्रहों की एक ही पैमाने पर तुलना करना।</li><li>सूर्य से ग्रहों की दूरियाँ तुलना करना।</li><li>दूरी के अनुसार ग्रह के वर्ष की लंबाई दिखाना।</li><li>अधिकांश चित्र पैमाने के अनुसार क्यों नहीं होते समझाना।</li><li>गणनाएँ साफ़ और विज़ुअल रूप में पेश करना।</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Method</h2><h2 class="lang-hi" hidden>तरीका</h2>
+      <div class="case-content">
+        <ol class="steps lang-en">
+          <li><strong>01</strong><div><h3>Collect data</h3><p>Diameter, average distance from the Sun and orbital period were collected for the Sun and each planet.</p></div></li>
+          <li><strong>02</strong><div><h3>Choose a scale</h3><p>The Sun was represented by a 10 cm sphere, approximately grapefruit-sized.</p></div></li>
+          <li><strong>03</strong><div><h3>Calculate scale factors</h3><p>Real measurements were divided by the same scale factor for sizes and distances.</p></div></li>
+          <li><strong>04</strong><div><h3>Build and verify</h3><p>Model sizes and distances were checked against the original data and recalculated to catch unit or decimal errors.</p></div></li>
+        </ol>
+        <ol class="steps lang-hi" hidden>
+          <li><strong>01</strong><div><h3>डेटा इकट्ठा करना</h3><p>सूर्य और हर ग्रह का व्यास, सूर्य से औसत दूरी और कक्षीय अवधि एक तालिका में लिखी गई।</p></div></li>
+          <li><strong>02</strong><div><h3>पैमाना चुनना</h3><p>सूर्य को लगभग चकोतरे जितनी 10 सेमी की गेंद से दर्शाया गया।</p></div></li>
+          <li><strong>03</strong><div><h3>स्केल फ़ैक्टर निकालना</h3><p>आकार और दूरी दोनों के लिए असली माप को एक ही स्केल फ़ैक्टर से बदला गया।</p></div></li>
+          <li><strong>04</strong><div><h3>बनाना और जाँचना</h3><p>मॉडल के आकार और दूरियों को मूल डेटा से मिलाकर इकाई या दशमलव की गलतियाँ जाँची गईं।</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Scale results</h2><h2 class="lang-hi" hidden>स्केल के नतीजे</h2>
+      <div class="case-content table-wrap">
+        <table>
+          <thead class="lang-en"><tr><th>Body</th><th>Model distance</th><th>Model size</th></tr></thead>
+          <thead class="lang-hi" hidden><tr><th>पिंड</th><th>मॉडल में दूरी</th><th>मॉडल में आकार</th></tr></thead>
+          <tbody class="lang-en">
+            <tr><td>Sun</td><td>0</td><td>10 cm</td></tr><tr><td>Mercury</td><td>≈ 4 m</td><td>&lt; 0.5 mm</td></tr><tr><td>Venus</td><td>≈ 8 m</td><td>≈ 0.9 mm</td></tr><tr><td>Earth</td><td>≈ 11 m</td><td>≈ 0.9 mm</td></tr><tr><td>Mars</td><td>≈ 16 m</td><td>≈ 0.5 mm</td></tr><tr><td>Jupiter</td><td>≈ 56 m</td><td>≈ 1 cm</td></tr><tr><td>Saturn</td><td>≈ 103 m</td><td>≈ 0.8 cm</td></tr><tr><td>Uranus</td><td>≈ 207 m</td><td>≈ 0.4 cm</td></tr><tr><td>Neptune</td><td>≈ 323 m</td><td>≈ 0.4 cm</td></tr>
+          </tbody>
+          <tbody class="lang-hi" hidden>
+            <tr><td>सूर्य</td><td>0</td><td>10 सेमी</td></tr><tr><td>बुध</td><td>लगभग 4 मीटर</td><td>0.5 मिमी से कम</td></tr><tr><td>शुक्र</td><td>लगभग 8 मीटर</td><td>लगभग 0.9 मिमी</td></tr><tr><td>पृथ्वी</td><td>लगभग 11 मीटर</td><td>लगभग 0.9 मिमी</td></tr><tr><td>मंगल</td><td>लगभग 16 मीटर</td><td>लगभग 0.5 मिमी</td></tr><tr><td>बृहस्पति</td><td>लगभग 56 मीटर</td><td>लगभग 1 सेमी</td></tr><tr><td>शनि</td><td>लगभग 103 मीटर</td><td>लगभग 0.8 सेमी</td></tr><tr><td>अरुण</td><td>लगभग 207 मीटर</td><td>लगभग 0.4 सेमी</td></tr><tr><td>वरुण</td><td>लगभग 323 मीटर</td><td>लगभग 0.4 सेमी</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Observations</h2><h2 class="lang-hi" hidden>अवलोकन</h2>
+      <div class="case-content cards">
+        <article class="card lang-en"><span class="mono">01 / Dominance</span><h3>The Sun dominates</h3><p>The Sun is about 109 times Earth's diameter. On this scale, Earth is only a tiny speck beside it.</p></article>
+        <article class="card lang-hi" hidden><span class="mono">01 / प्रभुत्व</span><h3>सूर्य का प्रभुत्व</h3><p>सूर्य पृथ्वी से लगभग 109 गुना चौड़ा है। इस पैमाने पर पृथ्वी उसके सामने बहुत छोटी दाना भर होती है।</p></article>
+        <article class="card lang-en"><span class="mono">02 / Space</span><h3>Mostly empty</h3><p>Earth is about 11 metres from the Sun in the model, while planets are much smaller than the gaps around them.</p></article>
+        <article class="card lang-hi" hidden><span class="mono">02 / अंतरिक्ष</span><h3>ज़्यादातर खाली जगह</h3><p>मॉडल में पृथ्वी सूर्य से लगभग 11 मीटर दूर है, जबकि ग्रह उनके बीच की जगह के मुकाबले बहुत छोटे हैं।</p></article>
+        <article class="card lang-en"><span class="mono">03 / Inner planets</span><h3>Small and close</h3><p>Mercury, Venus, Earth and Mars all sit relatively close to the Sun and are rocky worlds.</p></article>
+        <article class="card lang-hi" hidden><span class="mono">03 / भीतरी ग्रह</span><h3>छोटे और पास</h3><p>बुध, शुक्र, पृथ्वी और मंगल सभी सूर्य के अपेक्षाकृत पास हैं और ये चट्टानी ग्रह हैं।</p></article>
+        <article class="card lang-en"><span class="mono">04 / Outer planets</span><h3>Large and widely separated</h3><p>The outer planets are larger and much farther apart, especially Uranus and Neptune.</p></article>
+        <article class="card lang-hi" hidden><span class="mono">04 / बाहरी ग्रह</span><h3>बड़े और दूर-दूर</h3><p>बाहरी ग्रह बड़े हैं और आपस में बहुत दूर फैले हैं, खासकर अरुण और वरुण।</p></article>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Challenges & learning</h2><h2 class="lang-hi" hidden>चुनौतियाँ और सीख</h2>
+      <div class="case-content">
+        <ul class="text-list lang-en">
+          <li>Showing very large distances and very small planets together required separate zoomed views.</li>
+          <li>Keeping kilometres, AU, days and years consistent could create unit and decimal errors.</li>
+          <li>A single scale makes the model honest, but very small planets can become difficult to see.</li>
+          <li>Clear communication requires explaining technical terms such as AU and orbital period in plain language.</li>
+        </ul>
+        <ul class="text-list lang-hi" hidden>
+          <li>बहुत बड़ी दूरियाँ और बहुत छोटे ग्रहों को साथ दिखाने के लिए अलग ज़ूम किए हुए दृश्य चाहिए थे।</li>
+          <li>किलोमीटर, AU, दिन और साल को सही रखना इकाई और दशमलव की गलतियाँ पैदा कर सकता है।</li>
+          <li>एक समान पैमाना मॉडल को ईमानदार रखता है, लेकिन छोटे ग्रह मुश्किल से दिख सकते हैं।</li>
+          <li>स्पष्ट संवाद के लिए AU और कक्षीय अवधि जैसे शब्दों को सरल भाषा में समझाना ज़रूरी है।</li>
+        </ul>
+        <blockquote class="quote lang-en">“A good scale can make a difficult idea imaginable. A consistent scale keeps the model honest.”</blockquote>
+        <blockquote class="quote lang-hi" hidden>“अच्छा पैमाना किसी कठिन विचार को कल्पनीय बना सकता है। समान पैमाना मॉडल को सटीक रखता है।”</blockquote>
+      </div>
+    </section>
+
+    <section class="case-section wrap">
+      <h2 class="lang-en">Limitations</h2><h2 class="lang-hi" hidden>सीमाएँ</h2>
+      <div class="case-content lang-en">
+        <p>Orbits are shown as average distances; real orbits are slightly elliptical. Moons, dwarf planets, asteroids and comets are not included, and the model does not represent mass, temperature or gravity.</p>
+      </div>
+      <div class="case-content lang-hi" hidden>
+        <p>कक्षाओं को औसत दूरी के रूप में दिखाया गया है; असली कक्षाएँ थोड़ी अंडाकार होती हैं। चंद्रमा, बौने ग्रह, क्षुद्रग्रह और धूमकेतु शामिल नहीं हैं, और यह मॉडल द्रव्यमान, तापमान या गुरुत्वाकर्षण नहीं दिखाता।</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap mono">
+    <span>© 2026 Chandramani</span>
+    <a class="lang-en" href="../../index.html#work">Back to portfolio ↗</a>
+    <a class="lang-hi" href="../../index.html#work" hidden>पोर्टफ़ोलियो पर वापस ↗</a>
+  </footer>
+  <script>
+    const languageButtons = document.querySelectorAll('[data-language]');
+    function setLanguage(language) {
+      document.querySelectorAll('.lang-en').forEach(element => element.hidden = language !== 'en');
+      document.querySelectorAll('.lang-hi').forEach(element => element.hidden = language !== 'hi');
+      languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+      document.documentElement.lang = language;
+    }
+    languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+  </script>
+</body>
+</html>

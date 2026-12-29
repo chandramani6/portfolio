@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>MS Word Projects — Chandramani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#f6f5ef; --ink:#171916; --muted:#65675f; --line:#d9d9cf; --orange:#f15b38; --lime:#d5f36a; --blue:#3459df; --mono:"DM Mono",monospace; --sans:"Space Grotesk",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1320px,calc(100% - 96px)); margin-inline:auto; }
+    .mono { font-family:var(--mono); text-transform:uppercase; letter-spacing:.04em; }
+    .topbar { display:flex; height:86px; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:11px; font-size:15px; font-weight:700; }
+    .brand-mark { display:grid; width:31px; height:31px; place-items:center; background:var(--ink); color:var(--lime); }
+    .back { padding-bottom:7px; border-bottom:1px solid var(--ink); font-size:13px; }
+    .hero { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; padding-block:70px 58px; }
+    .kicker { margin:0 0 22px; color:var(--muted); font-size:10px; }
+    h1 { margin:0; font-size:clamp(58px,8vw,112px); font-weight:500; line-height:.88; letter-spacing:-.065em; }
+    h1 span { color:var(--blue); }
+    .hero-aside { min-width:0; }
+    .hero-aside p { max-width:520px; margin:0 0 28px; color:#4e5049; font-size:17px; line-height:1.7; }
+    .hero-aside img { display:block; width:100%; height:390px; object-fit:cover; }
+    .projects { padding-block:75px 110px; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:38px; }
+    .section-head h2 { margin:0; font-size:clamp(40px,5vw,68px); font-weight:500; letter-spacing:-.055em; }
+    .section-head p { margin:0 0 8px; color:var(--muted); font-size:11px; }
+    .card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { display:flex; min-height:530px; flex-direction:column; border:1px solid var(--line); background:#eeede5; }
+    .card-image { width:100%; height:250px; object-fit:cover; background:#ddd; }
+    .card-body { display:flex; flex:1; flex-direction:column; padding:25px; }
+    .card-number { color:var(--orange); font-size:10px; }
+    .card h3 { margin:22px 0 12px; font-size:30px; line-height:1; letter-spacing:-.04em; }
+    .card-desc { margin:0; color:#4e5049; font-size:14px; line-height:1.65; }
+    .card-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto; padding-top:24px; }
+    .action { display:inline-flex; height:43px; align-items:center; justify-content:center; border:1px solid var(--ink); background:transparent; font:10px var(--mono); text-transform:uppercase; cursor:pointer; }
+    .action.download { background:var(--ink); color:var(--lime); }
+    .action:hover { background:var(--orange); color:var(--ink); }
+    dialog { width:min(760px,calc(100% - 32px)); max-height:calc(100vh - 32px); padding:0; border:0; background:var(--paper); color:var(--ink); }
+    dialog::backdrop { background:rgba(23,25,22,.72); }
+    .modal-grid { display:grid; grid-template-columns:1.1fr .9fr; }
+    .modal-grid img { width:100%; height:100%; min-height:420px; object-fit:cover; }
+    .modal-body { display:flex; flex-direction:column; padding:34px; }
+    .modal-body h3 { margin:12px 0 18px; font-size:38px; line-height:1; letter-spacing:-.05em; }
+    .modal-body p { color:#4e5049; line-height:1.65; }
+    .modal-close { align-self:flex-end; width:36px; height:36px; border:1px solid var(--ink); border-radius:50%; background:transparent; cursor:pointer; }
+    .modal-download { margin-top:auto; }
+    @media(max-width:1050px) { .wrap { width:calc(100% - 64px); } .hero { gap:32px; } .hero-aside img { height:330px; } .card-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:760px) { .wrap { width:calc(100% - 32px); } .topbar { height:70px; } .hero { grid-template-columns:1fr; gap:35px; padding-block:50px 45px; } .hero-aside img { height:260px; } .section-head { align-items:start; flex-direction:column; } .card-grid { grid-template-columns:1fr; } .modal-grid { grid-template-columns:1fr; } .modal-grid img { height:260px; min-height:0; } }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="../../index.html"><span class="brand-mark">CM</span><span>Chandramani</span></a>
+    <a class="back mono" href="../../index.html#work">← Portfolio</a>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="kicker mono">Microsoft Office — Projects</p>
+        <h1>MS Word<br><span>Projects.</span></h1>
+      </div>
+      <div class="hero-aside">
+        <p>Practical Microsoft Word projects for professional reports, personal profiles, and formal correspondence.</p>
+        <img src="../../assets/word-document-project.png" alt="Word document project">
+      </div>
+    </section>
+    <section class="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Project cards</h2>
+          <p class="mono">View details or download .docx</p>
+        </div>
+        <div class="card-grid">
+          <article class="card" data-title="Professional Project Report" data-description="A formatted Microsoft Word project report with a cover page, table of contents, headings, paragraphs, and conclusion." data-image="../../assets/word-document-project.png" data-download="Word-Professional-Project-Report.docx">
+            <img class="card-image" src="../../assets/word-document-project.png" alt="Professional Word report">
+            <div class="card-body">
+              <span class="card-number mono">01 / Microsoft Word</span>
+              <h3>Project Report</h3>
+              <p class="card-desc">A structured report with professional headings and document formatting.</p>
+              <div class="card-actions"><button class="action view" type="button">View</button><a class="action download" href="Word-Professional-Project-Report.docx" download>Download</a></div>
+            </div>
+          </article>
+          <article class="card" data-title="Resume / CV" data-description="A clean Microsoft Word resume/CV layout with profile, education, skills, experience, and contact sections." data-image="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1400&q=85" data-download="Word-Resume-CV.docx">
+            <img class="card-image" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1400&q=85" alt="Resume writing workspace">
+            <div class="card-body">
+              <span class="card-number mono">02 / Microsoft Word</span>
+              <h3>Resume / CV</h3>
+              <p class="card-desc">A professional profile document using clear sections and hierarchy.</p>
+              <div class="card-actions"><button class="action view" type="button">View</button><a class="action download" href="Word-Resume-CV.docx" download>Download</a></div>
+            </div>
+          </article>
+          <article class="card" data-title="Formal Letter" data-description="A formal Microsoft Word letter with sender and recipient details, date, subject, salutation, body, closing, and signature." data-image="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85" data-download="Word-Formal-Letter.docx">
+            <img class="card-image" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85" alt="Formal letter writing">
+            <div class="card-body">
+              <span class="card-number mono">03 / Microsoft Word</span>
+              <h3>Formal Letter</h3>
+              <p class="card-desc">A correctly formatted letter for official communication.</p>
+              <div class="card-actions"><button class="action view" type="button">View</button><a class="action download" href="Word-Formal-Letter.docx" download>Download</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="modal-title">
+    <div class="modal-grid">
+      <img id="modal-image" src="" alt="">
+      <div class="modal-body">
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+        <p class="mono">Microsoft Word Project</p>
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <a id="modal-download" class="action download modal-download" href="#" download>Download .docx</a>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    const dialog = document.querySelector('#project-dialog');
+    document.querySelectorAll('.card').forEach(card => {
+      card.querySelector('.view').addEventListener('click', () => {
+        document.querySelector('#modal-title').textContent = card.dataset.title;
+        document.querySelector('#modal-description').textContent = card.dataset.description;
+        document.querySelector('#modal-image').src = card.dataset.image;
+        document.querySelector('#modal-image').alt = card.dataset.title;
+        document.querySelector('#modal-download').href = card.dataset.download;
+        dialog.showModal();
+      });
+    });
+    document.querySelector('.modal-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  </script>
+</body>
+</html>
