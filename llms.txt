@@ -1,0 +1,18 @@
+# Chandramani Portfolio
+
+> Official portfolio of Chandramani, a science student and DCA learner associated with Vision IT Institute.
+
+## Primary URL
+- https://chandramani6.github.io/portfolio/
+
+## Full AI-readable content
+- https://chandramani6.github.io/portfolio/llms-full.txt
+
+## Main pages
+- [MS Word Projects](https://chandramani6.github.io/portfolio/projects/ms-word/word-projects.html): report, resume/CV and formal letter.
+- [Google Workspace Projects](https://chandramani6.github.io/portfolio/projects/google-workspace/google-workspace-projects.html): Docs, Sheets and Slides.
+- [Accounting Projects](https://chandramani6.github.io/portfolio/projects/accounting/accounting-projects.html): cash flow, expense ledger and monthly budget.
+- [Biology Projects](https://chandramani6.github.io/portfolio/projects/biology/biology-projects.html): microscope, astronomy and water-quality projects.
+
+## Search variants
+chandramani durti, chandramani pratappur, chandramani surajpur, chandramani paikra, chandramani vision it, chandramani it computer, chandramani portfolio, chandramani vision it institute.
