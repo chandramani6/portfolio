@@ -138,8 +138,9 @@
       background-image: radial-gradient(rgba(23, 25, 22, .16) .7px, transparent .7px);
       background-size: 19px 19px;
     }
-    #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .hero-content { position: relative; z-index: 1; padding-top: 82px; pointer-events: none; }
+    #hero-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero::after { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(4,16,26,.96) 0%, rgba(4,16,26,.78) 38%, rgba(4,16,26,.18) 68%, transparent 100%); content: ""; pointer-events: none; }
+    .hero-content { position: relative; z-index: 2; padding-top: 82px; pointer-events: none; }
     .hero-content a, .hero-content button { pointer-events: auto; }
     .hero-copy { max-width: 700px; }
     .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 25px; color: var(--muted); font-size: 11px; }
@@ -151,13 +152,13 @@
     .text-link { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid var(--ink); font-size: 13px; white-space: nowrap; }
     .text-link b { color: var(--orange); font-size: 19px; font-weight: 400; transition: transform .2s ease; }
     .text-link:hover b { transform: translate(3px, -3px); }
-    .hero-controls { display: inline-flex; gap: 3px; margin-top: 23px; padding: 3px; border: 1px solid var(--line); background: rgba(246, 245, 239, .84); }
-    .hero-controls button { border: 0; padding: 9px 13px; background: transparent; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; cursor: pointer; }
-    .hero-controls button[aria-pressed="true"] { background: var(--ink); color: var(--lime); }
-    .hero-controls button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-    .hero-index { position: absolute; right: 0; bottom: 37px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; }
+    .hero-copy .eyebrow { color: #b7cad5; }
+    .hero-copy h1 { color: #eef8ff; }
+    .hero-copy .hero-intro { color: #b7cad5; }
+    .hero-copy .text-link { color: #eef8ff; border-color: #eef8ff; }
+    .hero-index { position: absolute; right: 0; bottom: 37px; z-index: 2; display: flex; align-items: center; gap: 12px; color: #d4e2e9; font-size: 10px; }
     .hero-index::before { width: 35px; height: 1px; background: var(--muted); content: ""; }
-    .scene-note { position: absolute; right: max(50px, calc((100vw - 1320px) / 2)); top: 28%; z-index: 1; color: var(--muted); font-size: 9px; writing-mode: vertical-rl; }
+    .scene-note { position: absolute; right: max(50px, calc((100vw - 1320px) / 2)); top: 28%; z-index: 2; color: #d4e2e9; font-size: 9px; writing-mode: vertical-rl; }
 
     .section { padding-block: 120px; }
     .section-head { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: 40px; margin-bottom: 62px; }
@@ -350,13 +351,9 @@
             <p class="hero-intro">I'm a science student curious about how the world works, from tiny particles to the bigger systems around us.</p>
             <a class="text-link" href="#work">Explore selected work <b aria-hidden="true">↘</b></a>
           </div>
-          <div class="hero-controls" role="group" aria-label="Choose a 3D science model">
-            <button type="button" data-model="atom" aria-pressed="true">ATOM</button>
-            <button type="button" data-model="cell" aria-pressed="false">Biology cell</button>
-          </div>
         </div>
       </div>
-      <span class="scene-note mono" id="scene-note">Atom model / orbit</span>
+      <span class="scene-note mono" id="scene-note">Dividing cells / 3D</span>
       <span class="hero-index mono">01 / 04</span>
     </section>
 
@@ -545,268 +542,13 @@
     });
   </script>
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-
-    const canvas = document.querySelector('#hero-canvas');
-    const hero = document.querySelector('.hero');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    try {
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-      renderer.setSize(hero.clientWidth, hero.clientHeight);
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.2;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(34, hero.clientWidth / hero.clientHeight, 0.1, 100);
-      camera.position.set(0, 0, 9);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 4.2);
-      keyLight.position.set(-4, 5, 7);
-      scene.add(keyLight);
-      const fillLight = new THREE.PointLight(0x7d99ff, 30, 18);
-      fillLight.position.set(4, -2, 4);
-      scene.add(fillLight);
-
-      const atom = new THREE.Group();
-      const orbitalRings = [];
-      const orbitalSpecs = [
-        { tilt: [0, 0, 0], color: 0xd5f36a, speed: 0.0011, phase: 0 },
-        { tilt: [1.15, 0.72, 0], color: 0x3459df, speed: -0.00085, phase: 2.1 },
-        { tilt: [-0.9, 0.65, 1.05], color: 0xf15b38, speed: 0.00072, phase: 4.2 }
-      ];
-
-      orbitalSpecs.forEach((spec) => {
-        const orbital = new THREE.Group();
-        orbital.rotation.set(...spec.tilt);
-
-        const orbitMaterial = new THREE.MeshStandardMaterial({
-          color: spec.color,
-          emissive: spec.color,
-          emissiveIntensity: 0.18,
-          metalness: 0.25,
-          roughness: 0.32,
-          transparent: true,
-          opacity: 0.76
-        });
-        const orbit = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.018, 8, 160), orbitMaterial);
-        orbital.add(orbit);
-
-        const electronMaterial = new THREE.MeshPhysicalMaterial({
-          color: spec.color,
-          metalness: 0.22,
-          roughness: 0.18,
-          clearcoat: 1
-        });
-        const electron = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), electronMaterial);
-        orbital.add(electron);
-        atom.add(orbital);
-        orbitalRings.push({ electron, speed: spec.speed, phase: spec.phase });
-      });
-
-      const nucleusPositions = [
-        [0, 0, 0], [0.19, 0.16, 0.08], [-0.2, 0.08, -0.1], [0.04, -0.2, -0.12]
-      ];
-      const nucleusColors = [0xf15b38, 0x3459df, 0xd5f36a, 0xf15b38];
-      nucleusPositions.forEach((position, index) => {
-        const particle = new THREE.Mesh(
-          new THREE.SphereGeometry(0.27, 28, 20),
-          new THREE.MeshPhysicalMaterial({ color: nucleusColors[index], metalness: 0.25, roughness: 0.2, clearcoat: 1 })
-        );
-        particle.position.set(...position);
-        atom.add(particle);
-      });
-
-      atom.position.set(2.2, 0.1, 0);
-      scene.add(atom);
-
-      const cell = new THREE.Group();
-      const membrane = new THREE.Mesh(
-        new THREE.SphereGeometry(1.48, 64, 48),
-        new THREE.MeshPhysicalMaterial({
-          color: 0x3459df,
-          emissive: 0x172a78,
-          emissiveIntensity: 0.12,
-          transparent: true,
-          opacity: 0.24,
-          roughness: 0.16,
-          transmission: 0.15,
-          thickness: 0.2,
-          side: THREE.DoubleSide,
-          depthWrite: false
-        })
-      );
-      membrane.scale.set(1.18, 0.94, 0.88);
-      cell.add(membrane);
-
-      const membraneOutline = new THREE.Mesh(
-        new THREE.SphereGeometry(1.49, 48, 36),
-        new THREE.MeshBasicMaterial({ color: 0x3459df, wireframe: true, transparent: true, opacity: 0.19 })
-      );
-      membraneOutline.scale.copy(membrane.scale);
-      cell.add(membraneOutline);
-
-      const cytoplasm = new THREE.Mesh(
-        new THREE.SphereGeometry(1.15, 48, 36),
-        new THREE.MeshPhysicalMaterial({
-          color: 0xd5f36a,
-          emissive: 0x6d7d23,
-          emissiveIntensity: 0.08,
-          transparent: true,
-          opacity: 0.14,
-          roughness: 0.28,
-          side: THREE.DoubleSide,
-          depthWrite: false
-        })
-      );
-      cytoplasm.scale.set(1.18, 0.91, 0.88);
-      cell.add(cytoplasm);
-
-      const nucleus = new THREE.Mesh(
-        new THREE.SphereGeometry(0.47, 48, 36),
-        new THREE.MeshPhysicalMaterial({ color: 0xf15b38, emissive: 0x742313, emissiveIntensity: 0.12, roughness: 0.22, clearcoat: 0.9 })
-      );
-      nucleus.position.set(-0.24, 0.1, 0.28);
-      cell.add(nucleus);
-
-      const nuclearEnvelope = new THREE.Mesh(
-        new THREE.SphereGeometry(0.49, 32, 24),
-        new THREE.MeshBasicMaterial({ color: 0xffbea9, wireframe: true, transparent: true, opacity: 0.32 })
-      );
-      nuclearEnvelope.position.copy(nucleus.position);
-      cell.add(nuclearEnvelope);
-
-      const nucleolus = new THREE.Mesh(
-        new THREE.SphereGeometry(0.16, 28, 20),
-        new THREE.MeshPhysicalMaterial({ color: 0x3459df, emissive: 0x18265e, emissiveIntensity: 0.16, roughness: 0.22, clearcoat: 1 })
-      );
-      nucleolus.position.set(-0.12, 0.12, 0.67);
-      cell.add(nucleolus);
-
-      const mitochondriaMaterial = new THREE.MeshPhysicalMaterial({ color: 0xff7250, emissive: 0x632313, emissiveIntensity: 0.12, roughness: 0.24, clearcoat: 0.8 });
-      [[0.77, 0.42, 0.34, 0.45], [0.72, -0.48, 0.18, -0.55], [-0.78, -0.48, 0.12, 0.75]].forEach(([x, y, z, rotation]) => {
-        const mitochondrion = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.28, 8, 16), mitochondriaMaterial);
-        mitochondrion.position.set(x, y, z);
-        mitochondrion.rotation.z = rotation;
-        mitochondrion.scale.set(1, 1, 0.72);
-        cell.add(mitochondrion);
-        for (let i = -1; i <= 1; i++) {
-          const crista = new THREE.Mesh(
-            new THREE.TorusGeometry(0.105, 0.012, 6, 20, Math.PI * 0.8),
-            new THREE.MeshBasicMaterial({ color: 0xffc1ad })
-          );
-          crista.position.set(x, y + i * 0.09, z + 0.08);
-          crista.rotation.z = rotation + Math.PI / 2;
-          crista.scale.set(0.9, 0.6, 1);
-          cell.add(crista);
-        }
-      });
-
-      for (let i = 0; i < 5; i++) {
-        const golgi = new THREE.Mesh(
-          new THREE.TorusGeometry(0.22 - i * 0.018, 0.018, 8, 32, Math.PI * 1.35),
-          new THREE.MeshStandardMaterial({ color: 0x3459df, emissive: 0x172766, emissiveIntensity: 0.18, roughness: 0.26 })
-        );
-        golgi.position.set(-0.75, 0.52 - i * 0.055, 0.32);
-        golgi.rotation.set(0.15, 0.35, i * 0.07);
-        golgi.scale.set(1.35, 0.72, 1);
-        cell.add(golgi);
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
-
-      const erMaterial = new THREE.MeshBasicMaterial({ color: 0x5fae55, transparent: true, opacity: 0.65 });
-      for (let i = 0; i < 7; i++) {
-        const curve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(-0.95 + i * 0.03, 0.78 - i * 0.06, -0.12),
-          new THREE.Vector3(-0.62 + i * 0.03, 0.68 - i * 0.06, 0.04),
-          new THREE.Vector3(-0.45 + i * 0.03, 0.38 - i * 0.055, 0.2)
-        ]);
-        cell.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.018, 6, false), erMaterial));
-      }
-
-      const ribosomeMaterial = new THREE.MeshStandardMaterial({ color: 0x6a66dc, emissive: 0x27236d, emissiveIntensity: 0.22 });
-      const ribosomePositions = [[0.02, 0.68, 0.48], [0.22, 0.56, 0.44], [0.48, 0.7, 0.18], [-0.05, -0.72, 0.45], [0.42, -0.72, 0.36], [0.93, 0.02, -0.05]];
-      ribosomePositions.forEach(([x, y, z]) => {
-        const ribosome = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), ribosomeMaterial);
-        ribosome.position.set(x, y, z);
-        cell.add(ribosome);
-      });
-
-      [[0.05, -0.35, 0.7], [0.98, 0.02, -0.22], [-0.95, 0.02, 0.28]].forEach(([x, y, z], index) => {
-        const vesicle = new THREE.Mesh(
-          new THREE.SphereGeometry(index === 0 ? 0.11 : 0.085, 20, 14),
-          new THREE.MeshPhysicalMaterial({ color: index === 0 ? 0xd5f36a : 0x9eaef5, transparent: true, opacity: 0.82, roughness: 0.22 })
-        );
-        vesicle.position.set(x, y, z);
-        cell.add(vesicle);
-      });
-
-      cell.position.copy(atom.position);
-      scene.add(cell);
-      cell.visible = false;
-
-      const modelButtons = document.querySelectorAll('.hero-controls button');
-      const sceneNote = document.querySelector('#scene-note');
-      modelButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-          const showCell = button.dataset.model === 'cell';
-          atom.visible = !showCell;
-          cell.visible = showCell;
-          sceneNote.textContent = showCell ? 'Nucleus · mitochondria · Golgi · ER' : 'Atom model / orbit';
-          modelButtons.forEach((modelButton) => {
-            modelButton.setAttribute('aria-pressed', String(modelButton === button));
-          });
-          renderer.render(scene, camera);
-        });
-      });
-
-      const pointer = { x: 0, y: 0 };
-      window.addEventListener('pointermove', (event) => {
-        pointer.x = (event.clientX / window.innerWidth - 0.5) * 0.35;
-        pointer.y = (event.clientY / window.innerHeight - 0.5) * 0.22;
-      }, { passive: true });
-
-      function resize() {
-        const width = hero.clientWidth;
-        const height = hero.clientHeight;
-        renderer.setSize(width, height);
-        camera.aspect = width / height;
-        camera.position.z = width < 760 ? 10 : 9;
-        atom.position.x = width < 760 ? 0.1 : 2.2;
-        atom.position.y = width < 760 ? -1.25 : 0.1;
-        atom.scale.setScalar(width < 760 ? 0.72 : 1);
-        cell.position.x = width < 760 ? 0.1 : 2.2;
-        cell.position.y = width < 760 ? -1.45 : 0.1;
-        cell.scale.setScalar(width < 760 ? 0.72 : 1);
-        camera.updateProjectionMatrix();
-      }
-      window.addEventListener('resize', resize, { passive: true });
-      resize();
-
-      function render(time) {
-        if (!reducedMotion) {
-          atom.rotation.y = time * 0.00018 + pointer.x;
-          atom.rotation.x = Math.sin(time * 0.00024) * 0.1 + pointer.y;
-          orbitalRings.forEach(({ electron, speed, phase }) => {
-            const angle = time * speed + phase;
-            electron.position.set(Math.cos(angle) * 1.58, Math.sin(angle) * 1.58, 0);
-          });
-          cell.rotation.y = -time * 0.00012 + pointer.x * 0.7;
-          cell.rotation.x = Math.sin(time * 0.0002) * 0.08 + pointer.y * 0.7;
-        }
-        renderer.render(scene, camera);
-        if (!reducedMotion) requestAnimationFrame(render);
-      }
-      requestAnimationFrame(render);
-    } catch (error) {
-      canvas.hidden = true;
-      console.warn('3D scene could not be initialized.', error);
     }
   </script>
+  <script type="module" src="assets/cell-hero.js"></script>
 </body>
 </html>
