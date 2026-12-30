@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="8uyse1van123RQaRc_1k5KqGZXYkdBiYhDPnTwZ4Awk">
   <meta name="theme-color" content="#f6f5ef">
+  <link rel="icon" type="image/jpeg" href="chandramani.jpg">
   <meta name="description" content="Chandramani portfolio — science student, DCA learner, computer skills, Microsoft Office, Google Workspace, accounting and biology projects from Durti, Pratappur, Surajpur and Paikra.">
   <meta name="keywords" content="chandramani durti, chandramani pratappur, chandramani surajpur, chandramani paikra, chandramani vision it, chandramani it computer, chandramani portfolio, chandramani vision it institute">
   <meta name="author" content="Chandramani">
@@ -74,6 +75,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/theme.css">
   <style>
     :root {
       color-scheme: light;
@@ -115,10 +118,14 @@
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 700; }
     .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; background: var(--ink); color: var(--lime); font-size: 12px; }
     .nav-links { display: flex; align-items: center; gap: 38px; font-size: 13px; }
+    .nav-menu { display: flex; align-items: center; gap: 38px; }
     .nav-links a:not(.nav-contact) { transition: color .2s ease; }
     .nav-links a:not(.nav-contact):hover { color: var(--orange); }
     .nav-contact { display: inline-flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--ink); padding: 8px 0; }
     .nav-contact span { color: var(--orange); font-size: 18px; }
+    .menu-toggle { display: none; width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+    .menu-toggle-lines { display: grid; gap: 4px; width: 15px; }
+    .menu-toggle-lines span { display: block; height: 1px; background: currentColor; }
 
     .hero {
       position: relative;
@@ -222,8 +229,42 @@
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 40px); }
       .topbar { height: 70px; }
-      .nav-links { gap: 17px; font-size: 11px; }
-      .nav-links a:nth-child(2) { display: none; }
+      .nav-links { position: relative; gap: 10px; font-size: 11px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-menu {
+        position: fixed;
+        inset: 70px 0 0;
+        display: none;
+        width: 100vw;
+        height: calc(100svh - 70px);
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0;
+        padding: 24px 20px 40px;
+        border: 1px solid var(--line);
+        background: transparent;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        overflow-y: auto;
+      }
+      .nav-links.menu-open .nav-menu { display: flex; }
+      .nav-menu a {
+        display: flex;
+        width: min(320px, 100%);
+        justify-content: center;
+        padding: 18px 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: 22px;
+        text-align: center;
+      }
+      .nav-menu .nav-contact { border-bottom: 1px solid var(--line); }
+      .nav-menu .nav-contact span { margin-left: 12px; }
+      .nav-menu .theme-toggle { width: min(320px, 100%); margin-top: 10px; justify-content: center; }
+      .nav-links.menu-open .menu-toggle-lines span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+      .nav-links.menu-open .menu-toggle-lines span:nth-child(2) { opacity: 0; }
+      .nav-links.menu-open .menu-toggle-lines span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+      .menu-toggle-lines span { transition: transform .2s ease, opacity .2s ease; }
       .brand { font-size: 13px; }
       .brand-mark { width: 28px; height: 28px; }
       .hero { min-height: 760px; min-height: 100svh; max-height: 900px; align-items: flex-start; }
@@ -256,8 +297,7 @@
 
     @media (max-width: 390px) {
       .wrap { width: calc(100% - 32px); }
-      .nav-links { gap: 13px; }
-      .nav-links a:first-child { display: none; }
+      .nav-links { gap: 8px; }
       .hero-content { padding-top: 165px; }
       h1 { font-size: 42px; }
       .skills { grid-template-columns: 1fr; }
@@ -283,11 +323,19 @@
   <header class="topbar wrap">
     <a class="brand" href="#home" aria-label="Chandramani, home"><span class="brand-mark">CM</span><span>Chandramani</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#office-skills">Office Skills</a>
-      <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-menu">
+        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="nav-menu" id="main-menu">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#office-skills">Office Skills</a>
+        <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Night</span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -303,7 +351,7 @@
             <a class="text-link" href="#work">Explore selected work <b aria-hidden="true">↘</b></a>
           </div>
           <div class="hero-controls" role="group" aria-label="Choose a 3D science model">
-            <button type="button" data-model="atom" aria-pressed="true">Atom</button>
+            <button type="button" data-model="atom" aria-pressed="true">ATOM</button>
             <button type="button" data-model="cell" aria-pressed="false">Biology cell</button>
           </div>
         </div>
@@ -467,6 +515,35 @@
     </footer>
   </main>
 
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const navMenu = document.querySelector('#main-menu');
+
+    function closeMenu() {
+      navLinks.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    navMenu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeMenu();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!navLinks.contains(event.target)) closeMenu();
+    });
+  </script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
